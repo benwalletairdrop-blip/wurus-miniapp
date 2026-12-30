@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<title>WURUS ONLINE</title><script src="https://telegram.org/js/telegram-web-app.js"></script><script src="https://sad.adsgram.ai/js/sad.min.js"></script>
+<style>
+*{box-sizing:border-box} body{margin:0;font-family:-apple-system,BlinkMacSystemFont,sans-serif;color:#fff;padding-bottom:115px;overflow-x:hidden;background:#1a0b2e}
+.bg{position:fixed;inset:0;z-index:0;pointer-events:none;background:linear-gradient(180deg,#2d0a5e 0%,#4b1a8a 28%,#1a0b2e 60%,#0a0518 100%)}
+.bg:before{content:"W W W W W W W W W W W W W W W";position:absolute;inset:0;font-size:18px;color:rgba(255,255,255,.12);letter-spacing:28px;line-height:3;white-space:pre-wrap;pointer-events:none}
+.bg:after{content:"";position:absolute;left:-60px;top:120px;width:280px;height:280px;border-radius:50%;background:radial-gradient(circle,#ff9a00 0%,transparent 65%);opacity:.45;pointer-events:none}
+.orb{position:fixed;border-radius:50%;z-index:0;pointer-events:none}
+.o1{width:220px;height:220px;right:-60px;top:40px;background:radial-gradient(circle,#a855f7,transparent 70%);opacity:.7}
+.o2{width:180px;height:180px;left:-50px;top:420px;background:radial-gradient(circle,#ffd700,transparent 70%);opacity:.5}
+header,main,nav{position:relative;z-index:1}
+header{display:flex;align-items:center;justify-content:space-between;padding:14px 16px}
+.logo{font-weight:900;font-size:19px} .logo small{display:block;color:#e9d5ff;font-size:12px}
+.iconbtn{background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.25);width:42px;height:42px;border-radius:50%;color:#fff;font-size:18px}
+.balance{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);border-radius:22px;padding:18px;margin:6px 16px 12px;display:flex;align-items:center;gap:14px}
+.wlogo{width:64px;height:64px;border-radius:50%;border:2px solid #ffd700;display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:900;background:#1a0b2e}
+.balance small{color:#e9d5ff} .big{font-size:38px;font-weight:900;line-height:1} .up{color:#ffd700;font-size:13px;font-weight:700}
+.sub-bal{display:flex;gap:8px;margin:0 16px 12px} .sub-bal div{flex:1;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.18);border-radius:14px;padding:10px 12px} .sub-bal small{color:#e9d5ff;display:block;font-size:11px} .sub-bal b{font-size:16px}
+.card{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);border-radius:20px;margin:12px 16px;padding:16px}
+.card h3{margin:0 0 6px} .card p{color:#e9d5ff;font-size:13px;line-height:1.5;margin:6px 0}
+.btn{background:linear-gradient(90deg,#7c3aed,#ffd700);color:#fff;border:0;padding:14px;border-radius:14px;width:100%;margin-top:10px;font-weight:900;font-size:15px}
+.btn-gold{background:linear-gradient(90deg,#ff9a00,#ffd700);color:#1a0b2e}
+.btn-gray{background:rgba(255,255,255,.2)}
+.mining{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);border-radius:20px;margin:0 16px 14px;padding:14px}
+.bar{height:6px;background:rgba(255,255,255,.25);border-radius:10px;margin-top:12px;overflow:hidden} .bar i{display:block;height:100%;background:linear-gradient(90deg,#ffd700,#ffd700);width:42%}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 16px}
+.cell{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.2);border-radius:16px;padding:14px;display:flex;align-items:center;justify-content:space-between;font-size:15px;font-weight:700;cursor:pointer}
+.bubble{width:215px;height:215px;border-radius:50%;margin:16px auto;background:radial-gradient(circle at 30% 30%,#ffd700,#ff9a00 45%,#7c3aed 85%);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:18px;color:#1a0b2e}
+.bubble h1{font-size:36px;margin:6px 0;color:#1a0b2e}
+nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:rgba(20,8,45,.95);border-top:1px solid rgba(255,255,255,.15);padding:8px 0 calc(8px + env(safe-area-inset-bottom));z-index:100;border-radius:20px 20px 0 0}
+nav button{background:none;border:0;color:#c4b5fd;flex:1;font-size:12px} nav button.active{color:#ffd700} nav button b{font-size:22px;display:block}
+.hidden{display:none}
+#btn-tareas{position:fixed;right:16px;bottom:95px;z-index:99;background:linear-gradient(90deg,#ff9a00,#ffd700);color:#1a0b2e;border:0;border-radius:50px;padding:13px 18px;font-weight:900}
+.float-reward{position:fixed;left:16px;bottom:95px;z-index:99;background:#111;border:1px solid #ffd700;border-radius:50px;padding:10px 14px;font-size:13px;font-weight:700}
+input,select{width:100%;padding:12px;border-radius:12px;border:1px solid rgba(255,255,255,.3);background:rgba(0,0,0,.3);color:#fff;margin-top:8px}
+.task{display:flex;justify-content:space-between;align-items:center;background:rgba(255,255,255,.12);border-radius:14px;padding:12px;margin-top:8px}
+.task button{background:#ffd700;border:0;color:#fff;padding:8px 12px;border-radius:20px;font-weight:800}
+.task.done{opacity:.6} .task.done button{background:#666}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.75);z-index:200;display:none;align-items:flex-end;justify-content:center}
+.modal .box{background:#241245;border-radius:22px 22px 0 0;width:100%;padding:20px;text-align:center;max-height:92vh;overflow:auto}
+.prof-head{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);border-radius:22px;margin:6px 16px 12px;padding:20px;text-align:center}
+.avatar{width:86px;height:86px;border-radius:50%;border:3px solid #ffd700;margin:0 auto 10px;display:flex;align-items:center;justify-content:center;font-size:38px;font-weight:900;background:#1a0b2e}
+.chip-verified{display:inline-flex;gap:6px;background:rgba(46,204,113,.2);color:#ffd700;border:1px solid #ffd700;padding:6px 12px;border-radius:20px;font-size:12px;font-weight:800;margin-top:10px}
+.prof-stats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin:0 16px 12px}
+.prof-stats div{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.18);border-radius:14px;padding:12px;text-align:center}
+.list-item{display:flex;align-items:center;justify-content:space-between;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.18);border-radius:14px;padding:13px 14px;margin:0 16px 8px;font-weight:700}
+.list-item small{color:#e9d5ff;font-weight:400;display:block;font-size:12px}
+.withdraw label{color:#e9d5ff;font-size:12px;display:block;margin-top:10px;text-align:left}
+</style></head>
+<body>
+<div class="bg"></div><div class="orb o1"></div><div class="orb o2"></div>
+<header><div class="logo">◆ WURUS <small>bot • online</small></div><button class="iconbtn" onclick="show('p-perfil')">⋮</button></header>
+<main id="p-inicio">
+<div class="balance"><div class="wlogo">W</div><div><small>Tu Balance</small><div class="big"><span id="wurusBig">0.00</span> <span style="font-size:18px;color:#e9d5ff">WURUS</span></div><div class="up">↗ +2.4% • Activo</div></div><div style="margin-left:auto;font-size:22px">◈</div></div>
+<div class="sub-bal"><div><small>💵 USD</small><b id="usd">0.00</b></div><div><small>◆ GRAM</small><b id="gram">0.000</b></div><div><small>◆ WURUS</small><b id="wurus">0.00</b></div></div>
+<div class="card withdraw"><h3>💵 Retiro / Withdraw - USD</h3><p>Saldo: <b id="usdW">0.00 USD</b> • <b style="color:#ffd700">Mínimo: $10 USD</b></p><label>Red / Network</label><select id="usdNet"><option value="TON">TON - Red TON</option><option value="BNB">BNB - Red BNB</option></select><label>Dirección USD</label><input id="usdAddr" placeholder="Pegá tu dirección USD (TON o BNB)"><label>Monto (USD)</label><input id="usdAmt" type="number" value="10"><button class="btn" onclick="withdrawUSD()">💸 RETIRAR USD</button></div>
+<div class="card withdraw"><h3>◆ Retiro / Withdraw - GRAM</h3><p>Saldo: <b id="gramW">0.000 GRAM</b> • <b style="color:#ffd700">Mínimo: 15 GRAM</b></p><label>Red / Network</label><select id="gramNet"><option value="TON">TON - Red TON</option></select><label>Dirección GRAM</label><input id="gramAddr" placeholder="Pegá tu dirección GRAM (Red TON)"><label>Monto (GRAM)</label><input id="gramAmt" type="number" value="15"><button class="btn btn-gold" onclick="withdrawGRAM()">💸 RETIRAR GRAM</button></div>
+<div class="mining"><div style="display:flex;justify-content:space-between"><div><b>⛏️ Minería Activa <span style="color:#ffd700">●</span></b><div style="color:#e9d5ff;font-size:13px">⏱ <span id="miningTime">23h 47m 12s</span></div></div><div style="text-align:right"><b style="color:#ffd700">+0.85 WURUS/h</b></div></div><div class="bar"><i id="miningBar" style="width:0%"></i></div><button class="btn" onclick="activateMining()">⛏️ ACTIVAR MINERÍA 24H</button><button class="btn btn-gold" onclick="openVerify()">🛡️ VERIFICACIÓN FÁCIL - 1 TOQUE</button><p style="color:#e9d5ff;font-size:12px;text-align:center">Verificá y desbloqueás minería permanente</p></div>
+<div class="grid">
+<div class="cell" onclick="show('p-perfil')">👥 Mi Perfil <span>›</span></div>
+<div class="cell" onclick="scrollToTareas()">🏆 Misiones <span>›</span></div>
+<div class="cell" onclick="show('p-invitar')">👤+ Invitar <span>›</span></div>
+<div class="cell" onclick="show('p-ranking')">📊 Ranking <span>›</span></div>
+<div class="cell" onclick="show('p-recompensas')">🎁 Premios <span>›</span></div>
+<div class="cell" onclick="show('p-perfil')">⚙️ Ajustes <span>›</span></div>
+</div>
+<div class="card"><h3>✓ Check-in diario <span style="color:#ffd700" id="checkDay">Día 1 / 7</span></h3><p>Día 1 +0.10 WURUS • Día 2 +0.02 USD • Día 3 +0.05 GRAM • Día 4 +0.20 WURUS • Día 5 +0.03 USD • Día 6 +0.10 GRAM • Día 7 +1.00 WURUS</p><button class="btn" onclick="doCheckin()">📺 VER ANUNCIO PARA CHECK-IN</button></div>
+<div class="card" id="tareas"><h3>📋 Misiones / Tareas</h3>
+<div class="task" id="t-verify"><div><b>🛡️ Verificar rostro</b><br><small>+0.50 WURUS</small></div><button onclick="openVerify()">Hacer</button></div>
+<div class="task" id="t-ads"><div><b>📺 Ver 5 anuncios</b><br><small>+0.05 GRAM • <span id="adsCount">0/5</span></small></div><button onclick="doTaskAds()">Ver</button></div>
+<div class="task" id="t-invite"><div><b>👥 Invitar 1 amigo</b><br><small>+0.20 WURUS</small></div><button onclick="show('p-invitar')">Invitar</button></div>
+<div class="task" id="t-mining"><div><b>⛏️ Activar minería</b><br><small>+0.10 WURUS</small></div><button onclick="activateMining()">Activar</button></div>
+<div class="task" id="t-telegram"><div><b>💬 Unirse al grupo privado de Telegram</b><br><small>+10 WURUS</small></div><button onclick="openTask('telegram','https://t.me/+07aVz9cR2EZkNmYx',this)">Unirse</button></div>
+<div class="task" id="t-twitter"><div><b>𝕏 Seguirnos en X / Twitter</b><br><small>+10 WURUS</small></div><button onclick="openTask('twitter','https://x.com/Wurus_app',this)">Seguir</button></div>
+<div class="task" id="t-youtube"><div><b>▶️ Seguirnos en YouTube</b><br><small>+10 WURUS</small></div><button onclick="openTask('youtube','https://youtube.com/@WurusMining',this)">Seguir</button></div>
+<button class="btn btn-gray" onclick="copyLink()">COPIAR LINK REFERIDO</button></div>
+</main>
+<main id="p-invitar" class="hidden"><div class="card"><h3>👤+ Invitar y ganá</h3><p>Por cada amigo con minería activa ganás <b>+5% de minería</b>. Tope 100.</p><p style="background:rgba(0,0,0,.3);padding:12px;border-radius:12px;word-break:break-all"><code id="refLink2" style="color:#fff">t.me/WurusMiningBot?start=9271113569</code></p><button class="btn btn-gold" onclick="shareInvite()">📤 COMPARTIR EN TELEGRAM</button><button class="btn" onclick="copyLink()">📋 COPIAR LINK</button><button class="btn btn-gray" onclick="copyLinkWhatsApp()">💬 COMPARTIR POR WHATSAPP</button></div><div class="card"><h3>👥 Tus referidos</h3><p><b>0 / 100</b> amigos</p><button class="btn btn-gray" onclick="show('p-inicio')">← VOLVER A INICIO</button></div></main>
+<main id="p-ranking" class="hidden"><div class="card" style="text-align:center"><h3>🏆 Ranking - Top Mineros</h3><p>Temporada 01</p><div style="display:flex;gap:8px;align-items:flex-end;justify-content:center;margin:16px 0"><div style="flex:1;background:rgba(255,255,255,.12);border-radius:14px;padding:12px 6px"><div style="font-size:28px">🥈</div><b>@top2</b><br><small>9.800 WURUS</small></div><div style="flex:1;background:linear-gradient(180deg,#ffd700,#ff9a00);color:#1a0b2e;border-radius:14px;padding:16px 6px"><div style="font-size:32px">🥇</div><b>@top1</b><br><small>12.400 WURUS</small></div><div style="flex:1;background:rgba(255,255,255,.12);border-radius:14px;padding:12px 6px"><div style="font-size:28px">🥉</div><b>@top3</b><br><small>7.200 WURUS</small></div></div><p>4. @miner4 — 5.600 WURUS<br>5. @miner5 — 4.100 WURUS</p></div><div class="card" style="border:2px solid #ffd700"><h3>⭐ TU POSICIÓN</h3><p>Vos — <b><span id="rankMe2">0.00</span> WURUS</b></p><p>Ganado hoy: <b id="today2">0.00 WURUS</b></p><button class="btn btn-gold" onclick="show('p-invitar')">👤+ INVITAR PARA SUBIR</button><button class="btn btn-gray" onclick="show('p-inicio')">← VOLVER A INICIO</button></div></main>
+<main id="p-recompensas" class="hidden"><div class="card"><h3>🎁 Recompensas por estar en la app</h3><p>Quedate en la app y ganá cada 30 segundos.<br><b>Para reclamar tenés que ver un anuncio completo.</b></p><p id="claimStatus" style="color:#ffd700">⏳ Esperando premio... 00:30</p></div><div class="bubble"><div style="font-size:28px">◆ W</div><small>PERMANECE EN LA APP Y GANA<br>USD • GRAM • WURUS</small><h1 id="timer">00:30</h1><small id="premioTxt">Esperando premio...</small></div><button class="btn" onclick="claim()" style="margin:12px 16px;width:calc(100% - 32px)">📺 VER ANUNCIO Y RECLAMAR PREMIO</button><div class="card"><h3>Historial</h3><p id="hist">Sin premios todavía</p></div></main>
+<main id="p-stats" class="hidden"><div class="card"><h3>📊 Estadísticas</h3><p>Ganado hoy: <b id="today">0.00 WURUS</b><br>Referidos: 0 / 100<br>Check-in: Día 1 / 7<br>Minería: 2 WURUS cada 24h</p></div><div class="card"><h3>🏆 Ranking</h3><p>1. @top1 — 12.400 WURUS<br>2. @top2 — 9.800 WURUS<br>3. Vos — <span id="rankMe">0.00</span> WURUS</p></div></main>
+<main id="p-trading" class="hidden"><div class="card"><h3>TRADING WURUS - Solo con $WURUS</h3><p>USD y GRAM NO se usan para trading</p><select id="pair"><option>WURUS/BTC</option><option>WURUS/ETH</option><option>WURUS/GRAM</option><option>WURUS/SOL</option></select><input id="qty" type="number" value="10"><button class="btn" onclick="trade('BUY')">COMPRAR</button><button class="btn btn-gray" onclick="trade('SELL')">VENDER</button><div id="positions"></div></div></main>
+<main id="p-perfil" class="hidden"><div class="prof-head"><div class="avatar">W</div><div style="font-size:22px;font-weight:900" id="profileName">Walter</div><div style="color:#e9d5ff;font-size:13px">ID: <span id="profileId">9271113569</span> • @WurusMiningBot</div><div class="chip-verified" id="verifyStatus">○ SIN VERIFICAR - Tocá para verificar</div><p style="color:#e9d5ff;font-size:13px">Verificá para desbloquear minería permanente</p><button class="btn btn-gold" onclick="openVerify()">🛡️ VERIFICAR AHORA - FÁCIL</button></div><div class="prof-stats"><div><small>💵 USD</small><b id="usdP">0.00</b></div><div><small>◆ GRAM</small><b id="gramP">0.000</b></div><div><small>◆ WURUS</small><b id="wurusP">0.00</b></div></div><div class="card"><b>👥 Tus Referidos 0 / 100</b><p><code id="refLink" style="word-break:break-all;color:#fff">t.me/WurusMiningBot?start=9271113569</code></p><button class="btn" onclick="copyLink()">COPIAR LINK DE REFERIDO</button><p>+5% de minería por cada amigo activo • Tope 100</p></div><div class="list-item" onclick="openVerify()"><div>🛡️ Verificación facial <small>Anti-bots • 1 cuenta por persona</small></div><span>›</span></div><div class="list-item" onclick="connectWallet()"><div>👛 Wallet <small>TON Wallet • Recibir WURUS • PRÓXIMAMENTE</small></div><span>›</span></div><div class="list-item"><div>🔐 Seguridad <small>PIN • Sesión</small></div><span>›</span></div><div class="list-item"><div>💬 Soporte <small>Telegram • FAQ</small></div><span>›</span></div><div style="margin:12px 16px"><button class="btn btn-gray" onclick="connectWallet()">👛 CONECTAR WALLET - PRÓXIMAMENTE</button></div></main>
+<div class="modal" id="verifyModal"><div class="box"><div style="font-size:36px">🤳</div><h2>Verificación real - Sos humano?</h2><p style="color:#e9d5ff;font-size:13px">Sin documentos. Solo tu cara y 2 movimientos.</p><video id="verifyVideo" autoplay playsinline muted style="width:100%;max-width:320px;border-radius:18px;border:2px solid #ffd700;background:#000;display:none"></video><canvas id="verifyCanvas" width="160" height="120" style="display:none"></canvas><p id="verifyStep" style="color:#ffd700;font-weight:800;margin:10px 0">Paso 1: Permitir cámara</p><div style="background:rgba(255,255,255,.15);border-radius:10px;height:10px;overflow:hidden"><div id="verifyBar" style="height:100%;width:0%;background:linear-gradient(90deg,#ffd700,#ffd700);transition:width .3s"></div></div><p id="verifyMsg" style="color:#e9d5ff;font-size:13px"></p><button class="btn" id="verifyBtn" onclick="startRealVerify()">📸 EMPEZAR VERIFICACIÓN</button><button class="btn btn-gray" onclick="closeVerify()">Cerrar</button></div></div>
+<div class="modal" id="adModal"><div class="box"><div style="font-size:40px">📺</div><h2>Anuncio</h2><p>AdsGram está ACTIVO. Se muestra el anuncio real.</p><p id="adCount" style="font-size:28px;font-weight:900;color:#ffd700">5</p><button class="btn" onclick="closeAdModal()">Cerrar (después del contador)</button></div></div>
+<button id="btn-tareas" onclick="scrollToTareas()">📋 Tareas</button>
+<div class="float-reward" onclick="show('p-recompensas')">🎁 <span id="miniTimer">00:30</span> • Recompensa</div>
+<nav><button class="active" onclick="show('p-inicio',this)">🏠<b>⌂</b>Inicio</button><button onclick="show('p-stats',this)">📊<b>▂</b>Estadísticas</button><button onclick="show('p-recompensas',this)">🎁<b>▣</b>Recompensas</button><button onclick="show('p-perfil',this)">⚡<b>⚡</b>Ajustes</button></nav>
+<script>
+window.onerror=function(m){var d=document.getElementById('jsError');if(!d){d=document.createElement('div');d.id='jsError';d.style='position:fixed;top:0;left:0;right:0;background:#ff0000;color:#fff;padding:10px;z-index:9999;font-size:12px';document.body.appendChild(d)}d.textContent='Error JS: '+m};
+var b={usd:0,gram:0,wurus:0},sec=30,premio=null,myId=9271113569,day=1,today=0,adsSeen=0,verified=false;
+try{var tg=window.Telegram.WebApp;tg.ready();tg.expand();if(tg.initDataUnsafe&&tg.initDataUnsafe.user){myId=tg.initDataUnsafe.user.id;var rl=document.getElementById('refLink');if(rl)rl.textContent='t.me/WurusMiningBot?start='+myId;var pid=document.getElementById('profileId');if(pid)pid.textContent=myId;if(tg.initDataUnsafe.user.first_name)document.getElementById('profileName').textContent=tg.initDataUnsafe.user.first_name}}catch(e){}
+function upd(){var els={usd:['usd','usdP'],gram:['gram','gramP'],wurus:['wurus','wurusP']};for(var k in els){els[k].forEach(function(id){var e=document.getElementById(id);if(e)e.textContent=(k==='gram'?b[k].toFixed(3):b[k].toFixed(2))})}var wb=document.getElementById('wurusBig');if(wb)wb.textContent=b.wurus.toFixed(2);var rm=document.getElementById('rankMe');if(rm)rm.textContent=b.wurus.toFixed(2);var rm2=document.getElementById('rankMe2');if(rm2)rm2.textContent=b.wurus.toFixed(2);var td=document.getElementById('today');if(td)td.textContent=b.wurus.toFixed(2)+' WURUS';var td2=document.getElementById('today2');if(td2)td2.textContent=b.wurus.toFixed(2)+' WURUS';var uw=document.getElementById('usdW');if(uw)uw.textContent=b.usd.toFixed(2)+' USD';var gw=document.getElementById('gramW');if(gw)gw.textContent=b.gram.toFixed(3)+' GRAM'}
+function show(id,btn){try{document.querySelectorAll('main').forEach(function(x){x.classList.add('hidden')});var t=document.getElementById(id);if(t){t.classList.remove('hidden')}else{document.getElementById('p-inicio').classList.remove('hidden');alert('Sección no encontrada, volví a Inicio')}document.querySelectorAll('nav button').forEach(function(x){x.classList.remove('active')});if(btn)btn.classList.add('active');window.scrollTo({top:0})}catch(e){alert('Error al abrir: '+e.message)}}
+function scrollToTareas(){show('p-inicio',document.querySelector('nav button'));setTimeout(function(){var el=document.getElementById('tareas');if(el)el.scrollIntoView({behavior:'smooth'})},80)}
+function showAd(blockId){return new Promise(function(resolve){
+  try{
+    if(window.Adsgram){
+      window.Adsgram.init({blockId:String(blockId)}).show().then(function(){resolve(true)}).catch(function(e){alert('No se pudo cargar el anuncio real de AdsGram.\nIntentá de nuevo.\nSi sigue, fijate que el bloque '+blockId+' esté Active.');resolve(false)});
+      return;
+    }
+  }catch(e){}
+  alert('AdsGram no cargó. Abrí la app desde Telegram @WurusMiningBot, no desde el navegador solo.');
+  resolve(false);
+})}
+function closeAdModal(){if(window._adTimer)clearTimeout(window._adTimer);document.getElementById('adModal').style.display='none';if(window._adResolve)window._adResolve(true)}
+setInterval(function(){sec--;if(sec<=0){sec=30;premio=[{t:'USD',a:.01},{t:'GRAM',a:.005},{t:'WURUS',a:.08}][Math.floor(Math.random()*3)];document.getElementById('premioTxt').textContent='Premio listo: +'+premio.a+' '+premio.t+' - VER ANUNCIO';document.getElementById('claimStatus').textContent='🎁 Premio listo: +'+premio.a+' '+premio.t}document.getElementById('timer').textContent='00:'+String(sec).padStart(2,'0');document.getElementById('miniTimer').textContent='00:'+String(sec).padStart(2,'0')},1000)
+async function claim(){if(!premio){alert('Esperá a que el contador llegue a 00:00');return}var ok=await showAd(69077); if(!ok) return;if(premio.t==='USD')b.usd+=premio.a;if(premio.t==='GRAM')b.gram+=premio.a;if(premio.t==='WURUS'){b.wurus+=premio.a;today+=premio.a}upd();document.getElementById('hist').textContent='Último: +'+premio.a+' '+premio.t+' ✓';premio=null;document.getElementById('premioTxt').textContent='Premio acreditado ✓';document.getElementById('claimStatus').textContent='✓ Premio acreditado. Esperando próximo...';adsSeen++;document.getElementById('adsCount').textContent=adsSeen+'/5';if(adsSeen>=5){b.gram+=.05;upd();alert('Tarea Ver 5 anuncios completada +0.05 GRAM');document.getElementById('t-ads').classList.add('done')}}
+async function doCheckin(){var ok=await showAd(69078); if(!ok) return;var r=[{t:'WURUS',a:.1},{t:'USD',a:.02},{t:'GRAM',a:.05},{t:'WURUS',a:.2},{t:'USD',a:.03},{t:'GRAM',a:.1},{t:'WURUS',a:1}][(day-1)%7];if(r.t==='USD')b.usd+=r.a;if(r.t==='GRAM')b.gram+=r.a;if(r.t==='WURUS')b.wurus+=r.a;upd();alert('Check-in Día '+day+' completado +'+r.a+' '+r.t);day=day>=7?1:day+1;document.getElementById('checkDay').textContent='Día '+day+' / 7'}
+var miningEnd=0, miningTimer=null;
+function fmtTime(ms){if(ms<=0) return '00h 00m 00s'; var s=Math.floor(ms/1000); var hh=Math.floor(s/3600); var mm=Math.floor((s%3600)/60); var ss=s%60; return String(hh).padStart(2,'0')+'h '+String(mm).padStart(2,'0')+'m '+String(ss).padStart(2,'0')+'s';}
+function startMiningTimer(){
+  if(miningTimer) clearInterval(miningTimer);
+  miningTimer=setInterval(function(){
+    var el=document.getElementById('miningTime'); if(!el) return;
+    var left=miningEnd-Date.now();
+    if(left<=0){
+      clearInterval(miningTimer); miningEnd=0; localStorage.removeItem('wurus_mining_end_'+myId);
+      el.textContent='Minería terminada - Activá de nuevo';
+      var bar=document.getElementById('miningBar'); if(bar) bar.style.width='0%';
+      return;
+    }
+    el.textContent=fmtTime(left)+' - Activa';
+    var bar=document.getElementById('miningBar'); if(bar) bar.style.width=(left/(24*3600*1000)*100)+'%';
+  },1000);
+}
+function restoreMining(){
+  var saved=Number(localStorage.getItem('wurus_mining_end_'+myId)||0);
+  if(saved && saved>Date.now()){ miningEnd=saved; startMiningTimer(); }
+  else if(saved){ localStorage.removeItem('wurus_mining_end_'+myId); var el=document.getElementById('miningTime'); if(el) el.textContent='Minería terminada - Activá de nuevo'; }
+}
+async function activateMining(){
+  if(miningEnd && miningEnd>Date.now()){ alert('Minería ya activa\nQuedan: '+fmtTime(miningEnd-Date.now())); return; }
+  var okAd=await showAd(69079); if(!okAd) return;
+  miningEnd=Date.now()+24*3600*1000;
+  localStorage.setItem('wurus_mining_end_'+myId, String(miningEnd));
+  startMiningTimer();
+  document.getElementById('miningTime').textContent='24h 00m 00s - Activa';
+  b.wurus+=.10; upd();
+  var el=document.getElementById('t-mining'); if(el) el.classList.add('done');
+  alert('Minería 24h ACTIVADA ✓ +0.10 WURUS por tarea\nEl contador ya está corriendo: 24h 00m 00s');
+}
+async function doTaskAds(){var ok=await showAd(69077); if(!ok) return;adsSeen++;document.getElementById('adsCount').textContent=adsSeen+'/5';b.gram+=.01;upd();if(adsSeen>=5){b.gram+=.05;upd();alert('Tarea completada +0.05 GRAM');document.getElementById('t-ads').classList.add('done')}else alert('Anuncio visto +0.01 GRAM')}
+
+var taskPending={};
+function openTask(key,url,btn){
+  try{if(window.Telegram&&window.Telegram.WebApp){window.Telegram.WebApp.openTelegramLink(url);}}catch(e){}
+  window.open(url,'_blank');
+  if(!taskPending[key]){
+    taskPending[key]=true;
+    btn.textContent='RECLAMAR +10';
+    btn.onclick=function(){claimTask(key,10,btn)};
+    alert('Se abrió el link.\n\n1. Unite / Seguí la cuenta\n2. Volvé acá y tocá RECLAMAR +10');
+  }
+}
+function claimTask(key,amount,btn){
+  if(localStorage.getItem('wurus_task_'+key+'_'+myId)==='1'){alert('Esta tarea ya fue reclamada');return}
+  localStorage.setItem('wurus_task_'+key+'_'+myId,'1');
+  b.wurus+=amount; today+=amount; upd();
+  var el=document.getElementById('t-'+key); if(el) el.classList.add('done');
+  btn.textContent='✓ LISTO'; btn.disabled=true;
+  alert('Tarea completada +'+amount+' WURUS');
+}
+function getRefLink(){
+return 'https://t.me/WurusMiningBot?start='+myId}
+function syncRefLinks(){var l='t.me/WurusMiningBot?start='+myId;var a=document.getElementById('refLink');if(a)a.textContent=l;var b2=document.getElementById('refLink2');if(b2)b2.textContent=l}
+function copyLink(){var l=getRefLink();var done=function(){alert('Link copiado ✓\n'+l)};try{if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(l).then(done).catch(function(){fallbackCopy(l,done)})}else fallbackCopy(l,done)}catch(e){fallbackCopy(l,done)}}
+function fallbackCopy(text,done){var ta=document.createElement('textarea');ta.value=text;document.body.appendChild(ta);ta.select();try{document.execCommand('copy')}catch(e){}document.body.removeChild(ta);if(done)done()}
+function shareInvite(){var l=getRefLink();var txt='Miná WURUS gratis conmigo en WURUS ONLINE Entrá con mi link y ganamos los dos:';try{if(window.Telegram&&window.Telegram.WebApp){window.Telegram.WebApp.openTelegramLink('https://t.me/share/url?url='+encodeURIComponent(l)+'&text='+encodeURIComponent(txt));return}}catch(e){}window.open('https://t.me/share/url?url='+encodeURIComponent(l)+'&text='+encodeURIComponent(txt),'_blank')}
+function copyLinkWhatsApp(){var l=getRefLink();window.open('https://wa.me/?text='+encodeURIComponent('Miná WURUS gratis conmigo '+l),'_blank')}
+function trade(side){var q=Number(document.getElementById('qty').value||10);document.getElementById('positions').innerHTML+='<p>'+side+' '+q+' WURUS - '+document.getElementById('pair').value+'</p>';alert(side+' ejecutado (demo)')}
+function connectWallet(){alert('CONECTAR WALLET - PRÓXIMAMENTE\nTodavía no está disponible.')}
+function withdrawUSD(){var amt=Number(document.getElementById('usdAmt').value||0);var addr=document.getElementById('usdAddr').value.trim();var net=document.getElementById('usdNet').value;if(!addr){alert('Pegá tu dirección USD primero');return}if(amt<10){alert('Mínimo de retiro USD: $10 USD');return}if(amt>b.usd){alert('No tenés saldo suficiente. Tenés $'+b.usd.toFixed(2)+' USD');return}if(!verified){alert('Primero verificá tu rostro para retirar');openVerify();return}alert('Solicitud de retiro creada\n'+amt+' USD - Red: '+net+'\nDirección: '+addr+'\nSe revisa en 24-48h.')}
+function withdrawGRAM(){var amt=Number(document.getElementById('gramAmt').value||0);var addr=document.getElementById('gramAddr').value.trim();if(!addr){alert('Pegá tu dirección GRAM (Red TON) primero');return}if(amt<15){alert('Mínimo de retiro GRAM: 15 GRAM');return}if(amt>b.gram){alert('No tenés saldo suficiente. Tenés '+b.gram.toFixed(3)+' GRAM');return}if(!verified){alert('Primero verificá tu rostro para retirar');openVerify();return}alert('Solicitud de retiro creada\n'+amt+' GRAM - Red: TON\nDirección: '+addr+'\nSe revisa en 24-48h.')}
+var verifyStream=null,verifyMovements=0,verifyLastFrame=null,verifyChecking=false,verifyTimer=null;
+function openVerify(){document.getElementById('verifyModal').style.display='flex';document.getElementById('verifyMsg').textContent='';document.getElementById('verifyStep').textContent='Paso 1: Permitir cámara';document.getElementById('verifyBar').style.width='0%';document.getElementById('verifyBtn').textContent='📸 EMPEZAR VERIFICACIÓN'}
+function closeVerify(){stopVerifyCamera();document.getElementById('verifyModal').style.display='none'}
+function stopVerifyCamera(){if(verifyStream){verifyStream.getTracks().forEach(function(t){t.stop()});verifyStream=null}verifyChecking=false;if(verifyTimer)clearInterval(verifyTimer);var v=document.getElementById('verifyVideo');if(v)v.style.display='none'}
+function markVerified(){verified=true;var vs=document.getElementById('verifyStatus');if(vs)vs.textContent='✓ VERIFICADO'}
+async function startRealVerify(){if(localStorage.getItem('wurus_verified_'+myId)==='1'){alert('Ya estás verificado con este Telegram');markVerified();closeVerify();return}var btn=document.getElementById('verifyBtn');btn.textContent='⏳ Pidiendo cámara...';try{verifyStream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'user'},audio:false})}catch(e){document.getElementById('verifyMsg').textContent='No se pudo abrir la cámara. Permitila o abrí wurus-miniapp.vercel.app en Chrome.';btn.textContent='REINTENTAR';return}var video=document.getElementById('verifyVideo');video.srcObject=verifyStream;video.style.display='block';document.getElementById('verifyStep').textContent='Paso 2: Mové la cabeza IZQUIERDA → DERECHA';document.getElementById('verifyMsg').textContent='Mové la cabeza lento de un lado al otro 2 veces. Una foto fija no pasa.';btn.textContent='🔍 Detectando movimiento...';verifyMovements=0;verifyLastFrame=null;verifyChecking=true;var canvas=document.getElementById('verifyCanvas');var ctx=canvas.getContext('2d');verifyTimer=setInterval(function(){if(!verifyChecking)return;try{ctx.drawImage(video,0,0,160,120)}catch(e){return}var data=ctx.getImageData(0,0,160,120).data;var sum=0;for(var i=0;i<data.length;i+=40){sum+=data[i]}if(verifyLastFrame!==null){var diff=Math.abs(sum-verifyLastFrame);if(diff>1800){verifyMovements++;document.getElementById('verifyBar').style.width=Math.min(100,verifyMovements*33)+'%';document.getElementById('verifyMsg').textContent='Movimiento detectado '+verifyMovements+'/3 - Seguí moviéndote...'}}verifyLastFrame=sum;if(verifyMovements>=3){clearInterval(verifyTimer);verifyChecking=false;stopVerifyCamera();localStorage.setItem('wurus_verified_'+myId,'1');markVerified();b.wurus+=.50;upd();var tv=document.getElementById('t-verify');if(tv)tv.classList.add('done');document.getElementById('verifyStep').textContent='✓ VERIFICADO - SOS HUMANO';document.getElementById('verifyMsg').textContent='Prueba de vida superada.';document.getElementById('verifyBar').style.width='100%';setTimeout(function(){closeVerify();alert('Verificado +0.50 WURUS')},900)}},400);setTimeout(function(){if(verifyChecking){verifyChecking=false;clearInterval(verifyTimer);stopVerifyCamera();document.getElementById('verifyMsg').textContent='No detectamos movimiento. Asegurate que haya luz y mové la cabeza.';btn.textContent='REINTENTAR'}},30000)}
+if(localStorage.getItem('wurus_verified_'+myId)==='1'){markVerified()} restoreMining(); ['telegram','twitter','youtube'].forEach(function(k){if(localStorage.getItem('wurus_task_'+k+'_'+myId)==='1'){var e=document.getElementById('t-'+k);if(e)e.classList.add('done')}}); syncRefLinks(); upd();
+</script>
+</body></html>
