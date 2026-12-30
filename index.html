@@ -1,5 +1,26 @@
 <!DOCTYPE html>
-<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<html lang="es"><head><style>
+@font-face {
+  font-family: "Optimistic";
+  font-style: normal;
+  font-weight: 400 600;
+  font-display: swap;
+  src: url("/fonts/OptimisticAI_VF_Optimized.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Optimistic Mono";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/OptimisticMono_W_TextRegular.woff2") format("woff2");
+}
+:where(html) {
+  font-family: "Optimistic", system-ui, sans-serif;
+}
+:where(code, pre, kbd, samp) {
+  font-family: "Optimistic Mono", ui-monospace, monospace;
+}
+</style><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
 <title>WURUS ONLINE</title><script src="https://telegram.org/js/telegram-web-app.js"></script><script src="https://sad.adsgram.ai/js/sad.min.js"></script>
 <style>
 *{box-sizing:border-box} body{margin:0;font-family:-apple-system,BlinkMacSystemFont,sans-serif;color:#fff;padding-bottom:115px;overflow-x:hidden;background:#1a0b2e}
@@ -91,5 +112,4 @@ input,select{width:100%;padding:12px;border-radius:12px;border:1px solid rgba(25
 window.onerror=function(m){var d=document.getElementById('jsError');if(!d){d=document.createElement('div');d.id='jsError';d.style='position:fixed;top:0;left:0;right:0;background:#ff0000;color:#fff;padding:10px;z-index:9999;font-size:12px';document.body.appendChild(d)}d.textContent='Error JS: '+m};
 var b={usd:0,gram:0,wurus:0},sec=30,premio=null,myId=9271113569,day=1,today=0,adsSeen=0,verified=false;
 try{var tg=window.Telegram.WebApp;tg.ready();tg.expand();if(tg.initDataUnsafe&&tg.initDataUnsafe.user){myId=tg.initDataUnsafe.user.id;var rl=document.getElementById('refLink');if(rl)rl.textContent='t.me/WurusMiningBot?start='+myId;var pid=document.getElementById('profileId');if(pid)pid.textContent=myId;if(tg.initDataUnsafe.user.first_name)document.getElementById('profileName').textContent=tg.initDataUnsafe.user.first_name}}catch(e){}
-function upd(){var els={usd:['usd','usdP'],gram:['gram','gramP'],wurus:['wurus','wurusP']};for(var k in els){els[k].forEach(function(id){var e=document.getElementById(id);if(e)e.textContent=(k==='gram'?b[k].toFixed(3):b[k].toFixed(2))})}var wb=document.getElementById('wurusBig');if(wb)wb.textContent=b.wurus.toFixed(2);var rm=document.getElementById('rankMe');if(rm)rm.textContent=b.wurus.toFixed(2);var rm2=document.getElementById('rankMe2');if(rm2)rm2.textContent=b.wurus.toFixed(2);var td=document.getElementById('today');if(td)td.textContent=b.wurus.toFixed(2)+' WURUS';var td2=document.getElementById('today2');if(td2)td2.textContent=b.wurus.toFixed(2)+' WURUS';var uw=document.getElementById('usdW');if(uw)uw.textContent=b.usd.toFixed(2)+' USD';var gw=document.getElementById('gramW');if(gw)gw.textContent=b.gram.toFixed(3)+' GRAM'}
-function show(id,btn){try{document.querySelectorAll('main').forEach(function(x){x.classList.add('hidden')});var t=document.getElementById(id
+function upd(){var els={usd:['usd','usdP'],gram:['gram','gramP'],wurus:['wurus','wurusP']};for(var k in els){els[k].forEach(function(id){var e=document.getElementById(id);if(e)e.textContent=(k==='gram'?b[k].toFixed(3):b[k].toFixed(2))})}var wb=document.getElementById('wurusBig');if(wb)wb.textContent=b.wurus.toFixed(2);var rm=document.getElementById('rankMe');if(rm)rm.textContent=b.wurus.toFixed(2);var rm2=document.getElementById('r
