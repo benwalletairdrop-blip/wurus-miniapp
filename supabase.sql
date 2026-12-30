@@ -1,3 +1,0 @@
--- Ver SQL completo en chat anterior - wurus-season-01
--- Tablas: users, referrals, mining_sessions, checkins, checkin_progress, mining_claims, tasks, user_tasks, trading_positions, trading_history, transactions, withdrawals
--- Funciones: add_balance, register_referral, pay_referral_bonus
