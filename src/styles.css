@@ -1,0 +1,34 @@
+*{box-sizing:border-box}
+:root{color-scheme:dark;font-family:Inter,system-ui,sans-serif;background:#090a0c;color:#f5f6f7}
+body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% 0%,#172019 0%,#090a0c 43%)}
+.app-shell{width:min(100%,520px);margin:0 auto;padding:22px 20px 28px}
+.topbar,.brand,.panel-head,footer{display:flex;align-items:center;justify-content:space-between}
+.brand{gap:10px;font-weight:800;letter-spacing:.16em}
+.brand-mark{display:grid;place-items:center;width:34px;height:34px;border:1px solid #8afc45;border-radius:11px;color:#9cff58;font-size:19px}
+.season,.eyebrow,.panel-head,.fineprint{font-size:10px;letter-spacing:.16em;color:#858b88}
+.season{border:1px solid #303630;padding:7px 10px;border-radius:30px}
+.welcome{padding:42px 2px 25px}
+.eyebrow{color:#a3ff65}
+.welcome h1{font-size:clamp(38px,10vw,54px);line-height:1.03;letter-spacing:-.055em;margin:12px 0}
+.welcome h1 span{color:#a3ff65}
+.sub,.muted{color:#929994}
+.sub{margin:0;font-size:14px}
+.panel{background:linear-gradient(145deg,#171a19,#101211);border:1px solid #292e2a;border-radius:22px;padding:20px;margin-bottom:15px;box-shadow:0 18px 45px #0005}
+.live-dot,.status{color:#a3ff65;font-size:9px}
+.amount{font-size:clamp(36px,9vw,48px);font-weight:750;letter-spacing:-.05em;margin:22px 0 6px}
+.amount small{font-size:13px;letter-spacing:.08em;color:#a3ff65}
+.muted{font-size:11px;line-height:1.5;margin:0}
+.orb{width:104px;height:104px;margin:27px auto 18px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 25%,#b7ff7b,#304b28 38%,#101512 70%);box-shadow:0 0 40px #8aff4530,inset 0 0 20px #c5ff7a35}
+.orb-inner{width:67px;height:67px;border:1px solid #c0ff8a88;border-radius:22px;display:grid;place-items:center;color:#c4ff91;font-size:35px;font-weight:800;transform:rotate(45deg)}
+.mining{text-align:center}
+.mining .panel-head{text-align:left}
+.mining h2{font-size:19px;margin:0 0 7px}
+.mining button{width:100%;margin:22px 0 12px;padding:15px;border:0;border-radius:13px;background:#a5f76b;color:#10150d;font-weight:800;font-size:14px}
+.fineprint{font-size:9px;letter-spacing:0;color:#666e68}
+.quick h3{font-size:15px;margin:25px 2px 13px}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.tile{min-height:108px;padding:14px 11px;border:1px solid #292e2a;border-radius:16px;background:#121513;display:flex;flex-direction:column;gap:8px}
+.tile-icon{color:#a3ff65;font-size:20px}
+.tile b{font-size:12px}
+.tile small{font-size:9px;color:#777f79}
+footer{border-top:1px solid #252a26;margin-top:28px;padding-top:17px;color:#777f79;font-size:9px;letter-spacing:.1em}
