@@ -1,4 +1,9 @@
 {
   "cleanUrls": true,
-  "rewrites": [{ "source": "/api/(.*)", "destination": "/api/$1" }, { "source": "/(.*)", "destination": "/index.html" }]
+  "rewrites": [
+    { "source": "/api/(.*)", "destination": "/api/$1" },
+    { "source": "/welcome.jpg", "destination": "/welcome.jpg" },
+    { "source": "/(.*)", "destination": "/index.html" }
+  ]
 }
+
