@@ -1,0 +1,16 @@
+{
+  "name": "wurus-miniapp",
+  "version": "1.0.0",
+  "private": true,
+  "description": "WURUS ONLINE - Telegram Mini App",
+  "scripts": {
+    "dev": "npx serve . -l 3000",
+    "start": "npx serve . -l 3000"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "dependencies": {},
+  "devDependencies": {},
+  "type": "module"
+}
