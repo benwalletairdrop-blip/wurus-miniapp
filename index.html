@@ -29,7 +29,7 @@ header{display:flex;align-items:center;justify-content:space-between;padding:14p
 .bubble{width:215px;height:215px;border-radius:50%;margin:16px auto;background:radial-gradient(circle at 30% 30%,#ffd700,#ff9a00 45%,#7c3aed 85%);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:18px;color:#1a0b2e}
 .bubble h1{font-size:36px;margin:6px 0;color:#1a0b2e}
 nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:rgba(20,8,45,.98);border-top:1px solid rgba(255,255,255,.15);padding:6px 0 calc(6px + env(safe-area-inset-bottom));z-index:100;border-radius:20px 20px 0 0;height:62px;box-sizing:border-box}
-nav button{background:none;border:0;color:#c4b5fd;flex:1;font-size:12px} nav button.active{color:#ffd700} nav button b{font-size:11px;display:block;font-weight:700}
+nav button{background:none;border:0;color:#c4b5fd;flex:1;min-width:0;font-size:11px;padding:6px 1px;white-space:nowrap;overflow:hidden} nav button.active{color:#ffd700} nav button b{font-size:11px;display:block;font-weight:700}
 .hidden{display:none}
 #btn-tareas{position:fixed;right:16px;bottom:78px;z-index:99;background:linear-gradient(90deg,#ff9a00,#ffd700);color:#1a0b2e;border:0;border-radius:50px;padding:13px 18px;font-weight:900}
 .float-reward{position:fixed;left:12px;bottom:78px;z-index:99;background:#111;border:1px solid #ffd700;border-radius:50px;padding:10px 14px;font-size:13px;font-weight:700}
@@ -66,7 +66,7 @@ input,select{width:100%;padding:12px;border-radius:12px;border:1px solid rgba(25
 </div>
 
 <div class="bg"></div><div class="orb o1"></div><div class="orb o2"></div>
-<header><div class="logo">◆ WURUS <small>bot • online • <span id='wurusVer'>v20</span></small></div><button class="iconbtn" id="langFlagBtn" onclick="cycleLang()" title="Cambiar idioma" style="font-size:20px">🇪🇸</button><button class="iconbtn" onclick="show('p-perfil')">⋮</button></header>
+<header><div class="logo">◆ WURUS <small>bot • online • <span id='wurusVer'>v21</span></small></div><button class="iconbtn" id="langFlagBtn" onclick="cycleLang()" title="Cambiar idioma" style="font-size:20px">🇪🇸</button><button class="iconbtn" onclick="show('p-perfil')">⋮</button></header>
 <main id="p-inicio">
 <div class="mining"><div style="display:flex;justify-content:space-between"><div><b>⛏️ Minería Activa <span style="color:#ffd700">●</span></b><div style="color:#e9d5ff;font-size:13px">⏱ <span id="miningTime">23h 47m 12s</span></div></div><div style="text-align:right"><b style="color:#ffd700">+0.85 WURUS/h</b></div></div><div class="bar"><i id="miningBar" style="width:0%"></i></div><button class="btn" onclick="activateMining()">⛏️ ACTIVAR MINERÍA 24H</button></div>
 
@@ -110,4 +110,4 @@ input,select{width:100%;padding:12px;border-radius:12px;border:1px solid rgba(25
 <div class="modal" id="adModal"><div class="box"><div style="font-size:40px">📺</div><h2>Anuncio</h2><p>AdsGram está ACTIVO. Se muestra el anuncio real.</p><p id="adCount" style="font-size:28px;font-weight:900;color:#ffd700">5</p><button class="btn" onclick="closeAdModal()">Cerrar (después del contador)</button></div></div>
 <button id="btn-tareas" onclick="scrollToTareas()">📋 Tareas</button>
 <div class="float-reward" onclick="show('p-recompensas')">🎁 <span id="miniTimer">00:30</span> • Recompensa</div>
-<nav><button class="active" onclick="show('p-inicio',this)">🏠<b>Inicio</b></button><button onclick="show('p-invitar',this)">👥<b>Invitar</b></button><button onclick="show('p-ranking',this)">🏆<b>R
+<nav><button class="active" onclick="show('p-inicio',this)">🏠<b>Inicio</b></button><button onclick="show('p-invitar',this)">👥<b>Invi
