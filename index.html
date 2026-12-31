@@ -62,13 +62,21 @@ input,select{width:100%;padding:12px;border-radius:12px;border:1px solid rgba(25
 </div>
 
 <div class="bg"></div><div class="orb o1"></div><div class="orb o2"></div>
-<header><div class="logo">◆ WURUS <small>bot • online • <span id='wurusVer'>v12</span></small></div><button class="iconbtn" onclick="show('p-perfil')">⋮</button></header>
+<header><div class="logo">◆ WURUS <small>bot • online • <span id='wurusVer'>v16</span></small></div><button class="iconbtn" id="langFlagBtn" onclick="cycleLang()" title="Cambiar idioma" style="font-size:20px">🇪🇸</button><button class="iconbtn" onclick="show('p-perfil')">⋮</button></header>
 <main id="p-inicio">
+<div class="mining"><div style="display:flex;justify-content:space-between"><div><b>⛏️ Minería Activa <span style="color:#ffd700">●</span></b><div style="color:#e9d5ff;font-size:13px">⏱ <span id="miningTime">23h 47m 12s</span></div></div><div style="text-align:right"><b style="color:#ffd700">+0.85 WURUS/h</b></div></div><div class="bar"><i id="miningBar" style="width:0%"></i></div><button class="btn" onclick="activateMining()">⛏️ ACTIVAR MINERÍA 24H</button></div>
+
+
+<div class="ad-banner" onclick="showAd(69077)" style="margin:12px 0;border:1px solid #ffd700;border-radius:16px;overflow:hidden;position:relative;cursor:pointer">
+  <img src="/welcome.jpg" alt="WURUS ONLINE" style="width:100%;height:110px;object-fit:cover;display:block" onerror="this.style.display='none'">
+  <span style="position:absolute;top:6px;right:8px;background:#0008;color:#fff;font-size:10px;padding:2px 7px;border-radius:8px">ADS</span>
+  <div style="position:absolute;left:12px;bottom:8px;color:#fff;text-shadow:0 2px 6px #000"><b>WURUS ONLINE</b><br><small>Miná WURUS, USD y GRAM gratis ⛏️ Tocá para ver el anuncio</small></div>
+</div>
 <div class="balance"><div class="wlogo">W</div><div><small>Tu Balance</small><div class="big"><span id="wurusBig">0.00</span> <span style="font-size:18px;color:#e9d5ff">WURUS</span></div><div class="up">↗ +2.4% • Activo</div></div><div style="margin-left:auto;font-size:22px">◈</div></div>
 <div class="sub-bal"><div><small>💵 USD</small><b id="usd">0.00</b></div><div><small>◆ GRAM</small><b id="gram">0.000</b></div><div><small>◆ WURUS</small><b id="wurus">0.00</b></div></div>
 <div class="card withdraw"><h3>💵 Retiro / Withdraw - USD</h3><p>Saldo: <b id="usdW">0.00 USD</b> • <b style="color:#ffd700">Mínimo: $10 USD</b></p><label>Red / Network</label><select id="usdNet"><option value="TON">TON - Red TON</option><option value="BNB">BNB - Red BNB</option></select><label>Dirección USD</label><input id="usdAddr" placeholder="Pegá tu dirección USD (TON o BNB)"><label>Monto (USD)</label><input id="usdAmt" type="number" value="10"><button class="btn" onclick="withdrawUSD()">💸 RETIRAR USD</button></div>
 <div class="card withdraw"><h3>◆ Retiro / Withdraw - GRAM</h3><p>Saldo: <b id="gramW">0.000 GRAM</b> • <b style="color:#ffd700">Mínimo: 15 GRAM</b></p><label>Red / Network</label><select id="gramNet"><option value="TON">TON - Red TON</option></select><label>Dirección GRAM</label><input id="gramAddr" placeholder="Pegá tu dirección GRAM (Red TON)"><label>Monto (GRAM)</label><input id="gramAmt" type="number" value="15"><button class="btn btn-gold" onclick="withdrawGRAM()">💸 RETIRAR GRAM</button></div>
-<div class="mining"><div style="display:flex;justify-content:space-between"><div><b>⛏️ Minería Activa <span style="color:#ffd700">●</span></b><div style="color:#e9d5ff;font-size:13px">⏱ <span id="miningTime">23h 47m 12s</span></div></div><div style="text-align:right"><b style="color:#ffd700">+0.85 WURUS/h</b></div></div><div class="bar"><i id="miningBar" style="width:0%"></i></div><button class="btn" onclick="activateMining()">⛏️ ACTIVAR MINERÍA 24H</button><button class="btn btn-gold" onclick="openVerify()">🛡️ VERIFICACIÓN FÁCIL - 1 TOQUE</button><p style="color:#e9d5ff;font-size:12px;text-align:center">Verificá y desbloqueás minería permanente</p></div>
+
 <div class="grid">
 <div class="cell" onclick="show('p-perfil')">👥 Mi Perfil <span>›</span></div>
 <div class="cell" onclick="scrollToTareas()">🏆 Misiones <span>›</span></div>
@@ -98,218 +106,6 @@ input,select{width:100%;padding:12px;border-radius:12px;border:1px solid rgba(25
 <div class="modal" id="adModal"><div class="box"><div style="font-size:40px">📺</div><h2>Anuncio</h2><p>AdsGram está ACTIVO. Se muestra el anuncio real.</p><p id="adCount" style="font-size:28px;font-weight:900;color:#ffd700">5</p><button class="btn" onclick="closeAdModal()">Cerrar (después del contador)</button></div></div>
 <button id="btn-tareas" onclick="scrollToTareas()">📋 Tareas</button>
 <div class="float-reward" onclick="show('p-recompensas')">🎁 <span id="miniTimer">00:30</span> • Recompensa</div>
-<nav><button class="active" onclick="show('p-inicio',this)">🏠<b>Inicio</b></button><button onclick="show('p-stats',this)">📊<b>Estadísticas</b></button><button onclick="show('p-recompensas',this)">🎁<b>Recompensas</b></button><button onclick="show('p-perfil',this)">⚙️<b>Ajustes</b></button></nav>
+<nav><button class="active" onclick="show('p-inicio',this)">🏠<b>Inicio</b></button><button onclick="show('p-invitar',this)">👥<b>Invitar</b></button><button onclick="show('p-ranking',this)">🏆<b>Ranking</b></button><button onclick="show('p-recompensas',this)">🎁<b>Recompensas</b></button><button onclick="show('p-perfil',this)">👤<b>Perfil</b></button></nav>
 <script>
-window.onerror=function(m){var d=document.getElementById('jsError');if(!d){d=document.createElement('div');d.id='jsError';d.style='position:fixed;top:0;left:0;right:0;background:#ff0000;color:#fff;padding:10px;z-index:9999;font-size:12px';document.body.appendChild(d)}d.textContent='Error JS: '+m};
-var b={usd:0,gram:0,wurus:0},sec=30,premio=null,myId=9271113569,day=1,today=0,adsSeen=0,verified=false,checkinDone=[],checkinLast=0,taskAdsSeen=0,taskAdsDone=false;
-
-/* IDIOMA: ES / EN / PT - se guarda y se lee del link ?lang= que manda el bot */
-var LANGS = {
- es:{nav_home:'Inicio',nav_mine:'Minar',nav_invite:'Invitar',nav_rank:'Ranking',nav_profile:'Perfil',balance:'Tu Balance',mine_title:'⛏️ Minería 24h',mine_btn:'⛏️ ACTIVAR MINERÍA 24H',checkin:'✓ Check-in diario',checkin_btn:'📺 VER ANUNCIO PARA CHECK-IN',checkin_done:'🔒 CHECK-IN YA HECHO HOY',tasks:'📋 Misiones / Tareas',verify:'🛡️ Verificar rostro',ads:'📺 Ver 5 anuncios',invite:'👥 Invitar 1 amigo',mining_task:'⛏️ Activar minería',rewards:'🎁 Recompensas',profile:'⚙️ Ajustes',lang:'🌍 Idioma'},
- en:{nav_home:'Home',nav_mine:'Mine',nav_invite:'Invite',nav_rank:'Ranking',nav_profile:'Profile',balance:'Your Balance',mine_title:'⛏️ 24h Mining',mine_btn:'⛏️ ACTIVATE 24H MINING',checkin:'✓ Daily check-in',checkin_btn:'📺 WATCH AD FOR CHECK-IN',checkin_done:'🔒 CHECK-IN DONE TODAY',tasks:'📋 Missions / Tasks',verify:'🛡️ Verify face',ads:'📺 Watch 5 ads',invite:'👥 Invite 1 friend',mining_task:'⛏️ Activate mining',rewards:'🎁 Rewards',profile:'⚙️ Settings',lang:'🌍 Language'},
- pt:{nav_home:'Início',nav_mine:'Minerar',nav_invite:'Convidar',nav_rank:'Ranking',nav_profile:'Perfil',balance:'Seu Saldo',mine_title:'⛏️ Mineração 24h',mine_btn:'⛏️ ATIVAR MINERAÇÃO 24H',checkin:'✓ Check-in diário',checkin_btn:'📺 ASSISTIR ANÚNCIO P/ CHECK-IN',checkin_done:'🔒 CHECK-IN JÁ FEITO HOJE',tasks:'📋 Missões / Tarefas',verify:'🛡️ Verificar rosto',ads:'📺 Assistir 5 anúncios',invite:'👥 Convidar 1 amigo',mining_task:'⛏️ Ativar mineração',rewards:'🎁 Recompensas',profile:'⚙️ Ajustes',lang:'🌍 Idioma'}
-};
-var curLang = 'es';
-function setLang(l){ if(!LANGS[l]) l='es'; curLang=l; try{localStorage.setItem('wurus_lang_'+myId,l);}catch(e){}
-  var T=LANGS[l]; var nav=document.querySelectorAll('nav button'); if(nav[0])nav[0].textContent='🏠 '+T.nav_home; if(nav[1])nav[1].textContent='⛏️ '+T.nav_mine; if(nav[2])nav[2].textContent='👥 '+T.nav_invite; if(nav[3])nav[3].textContent='🏆 '+T.nav_rank; if(nav[4])nav[4].textContent='👤 '+T.nav_profile;
-  var map={}; document.querySelectorAll('[data-i18n]').forEach(function(el){ var k=el.getAttribute('data-i18n'); if(T[k]) el.textContent=T[k]; });
-  document.querySelectorAll('.langBtn').forEach(function(b){ b.style.opacity = (b.getAttribute('data-lang')===l)?'1':'.45'; });
-  updateCheckinTimer();
-}
-function initLang(){ var q=new URLSearchParams(window.location.search); var l=q.get('lang')||null; if(!l){ try{l=localStorage.getItem('wurus_lang_'+myId);}catch(e){} } if(!LANGS[l]) l='es'; setLang(l); }
-
-
-/* ONBOARDING: solo verificación facial. La minería NO va en el cartel:
-   aparece después, adentro de la interfaz, con su botón y su anuncio. */
-function onboardDone(){ try{return localStorage.getItem('wurus_verified_'+myId)==='1' || !!verified;}catch(e){return !!verified;} }
-function updateOnboard(){
-  var v=document.getElementById('obVerBtn');
-  var verOk = onboardDone();
-  if(v){ v.textContent = verOk ? '✅ VERIFICACIÓN COMPLETA' : '🛡️ COMPLETAR VERIFICACIÓN FACIAL'; v.disabled = !!verOk; }
-  if(verOk){ try{localStorage.setItem('wurus_onboard_done_'+myId,'1');}catch(e){} setTimeout(function(){ var mo=document.getElementById('onboardModal'); if(mo) mo.style.display='none'; alert('¡Listo! ✅\nVerificación completa.\nYa tenés desbloqueado todo WURUS.'); }, 600); }
-}
-function onboardVerify(){ var mo=document.getElementById('onboardModal'); if(mo) mo.style.display='none'; window._obReturn=true; openVerify(); }
-function checkOnboarding(){
-  try{ if(localStorage.getItem('wurus_onboard_done_'+myId)==='1') return; }catch(e){}
-  if(onboardDone()){ try{localStorage.setItem('wurus_onboard_done_'+myId,'1');}catch(e){} return; }
-  var mo=document.getElementById('onboardModal'); if(mo) mo.style.display='flex';
-  updateOnboard();
-}
-setInterval(function(){ var mo=document.getElementById('onboardModal'); if(mo && mo.style.display==='flex') updateOnboard(); }, 1500);
-
-function loadBal(){ try{
-  var savedBal = localStorage.getItem('wurus_balance_'+myId);
-  if(savedBal){ var sb = JSON.parse(savedBal); b.usd = Number(sb.usd||0); b.gram = Number(sb.gram||0); b.wurus = Number(sb.wurus||0); today = Number(sb.today||0); }
-  else { var rep = 0;
-    if(localStorage.getItem('wurus_task_telegram_'+myId)==='1') rep += 10;
-    if(localStorage.getItem('wurus_task_twitter_'+myId)==='1') rep += 10;
-    if(localStorage.getItem('wurus_task_youtube_'+myId)==='1') rep += 10;
-    if(localStorage.getItem('wurus_verified_'+myId)==='1') rep += 0.50;
-    if(rep > 0){ b.wurus = rep; today = rep; } }
-  adsSeen = Number(localStorage.getItem('wurus_ads_seen_'+myId)||0); checkinLast = Number(localStorage.getItem('wurus_checkin_last_'+myId)||0); taskAdsSeen = Number(localStorage.getItem('wurus_task_ads_seen_'+myId)||0); taskAdsDone = localStorage.getItem('wurus_task_ads_done_'+myId)==='1';
-  checkinDone = JSON.parse(localStorage.getItem('wurus_checkin_done_'+myId)||'[]');
-  if(!Array.isArray(checkinDone)) checkinDone=[];
-  day = 1; while(day<=7 && checkinDone.indexOf(day)!==-1) day++; if(day>7) day=1;
-}catch(e){} }
-loadBal();
-try{initLang();}catch(e){}
-try{var tg=window.Telegram.WebApp;tg.ready();tg.expand();if(tg.initDataUnsafe&&tg.initDataUnsafe.user){myId=tg.initDataUnsafe.user.id; loadBal();
-/* SALDO PERSISTENTE: cargar lo guardado, si no existe, reparar lo perdido por tareas ya hechas */
-try{
-  var savedBal = localStorage.getItem('wurus_balance_'+myId);
-  if(savedBal){ var sb = JSON.parse(savedBal); b.usd = Number(sb.usd||0); b.gram = Number(sb.gram||0); b.wurus = Number(sb.wurus||0); today = Number(sb.today||0); }
-  else {
-    var rep = 0;
-    if(localStorage.getItem('wurus_task_telegram_'+myId)==='1') rep += 10;
-    if(localStorage.getItem('wurus_task_twitter_'+myId)==='1') rep += 10;
-    if(localStorage.getItem('wurus_task_youtube_'+myId)==='1') rep += 10;
-    if(localStorage.getItem('wurus_verified_'+myId)==='1') rep += 0.50;
-    if(rep > 0){ b.wurus = rep; today = rep; }
-  }
-}catch(e){}
-  try{ adsSeen = Number(localStorage.getItem('wurus_ads_seen_'+myId)||0); checkinDone = JSON.parse(localStorage.getItem('wurus_checkin_done_'+myId)||'[]'); if(!Array.isArray(checkinDone)) checkinDone=[]; day = 1; while(day<=7 && checkinDone.indexOf(day)!==-1) day++; if(day>7) day=1; }catch(e){}var rl=document.getElementById('refLink');if(rl)rl.textContent='t.me/WurusMiningBot?start='+myId;var pid=document.getElementById('profileId');if(pid)pid.textContent=myId;if(tg.initDataUnsafe.user.first_name)document.getElementById('profileName').textContent=tg.initDataUnsafe.user.first_name}}catch(e){}
-var _lastSync=0;function saveBal(){try{localStorage.setItem('wurus_balance_'+myId, JSON.stringify({usd:b.usd,gram:b.gram,wurus:b.wurus,today:today}));localStorage.setItem('wurus_ads_seen_'+myId, String(adsSeen));localStorage.setItem('wurus_checkin_done_'+myId, JSON.stringify(checkinDone));localStorage.setItem('wurus_task_ads_seen_'+myId, String(taskAdsSeen));localStorage.setItem('wurus_task_ads_done_'+myId, taskAdsDone?'1':'0');}catch(e){}}
-function upd(){saveBal();if(Date.now()-_lastSync>10000){_lastSync=Date.now();try{var tgU2=(window.Telegram&&window.Telegram.WebApp&&window.Telegram.WebApp.initDataUnsafe&&window.Telegram.WebApp.initDataUnsafe.user)||{};fetch('/api/ranking',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id:tgU2.id||myId,username:tgU2.username||null,first_name:tgU2.first_name||null,wurus:b.wurus})}).catch(function(){})}catch(e){}}var els={usd:['usd','usdP'],gram:['gram','gramP'],wurus:['wurus','wurusP']};for(var k in els){els[k].forEach(function(id){var e=document.getElementById(id);if(e)e.textContent=(k==='gram'?b[k].toFixed(3):b[k].toFixed(2))})}var wb=document.getElementById('wurusBig');if(wb)wb.textContent=b.wurus.toFixed(2);var rm=document.getElementById('rankMe');if(rm)rm.textContent=b.wurus.toFixed(2);var rm2=document.getElementById('rankMe2');if(rm2)rm2.textContent=b.wurus.toFixed(2);var td=document.getElementById('today');if(td)td.textContent=b.wurus.toFixed(2)+' WURUS';var td2=document.getElementById('today2');if(td2)td2.textContent=b.wurus.toFixed(2)+' WURUS';var uw=document.getElementById('usdW');if(uw)uw.textContent=b.usd.toFixed(2)+' USD';var gw=document.getElementById('gramW');if(gw)gw.textContent=b.gram.toFixed(3)+' GRAM'}
-function show(id,btn){try{document.querySelectorAll('main').forEach(function(x){x.classList.add('hidden')});var t=document.getElementById(id);if(t){t.classList.remove('hidden')}else{document.getElementById('p-inicio').classList.remove('hidden');alert('Sección no encontrada, volví a Inicio')}document.querySelectorAll('nav button').forEach(function(x){x.classList.remove('active')});if(btn)btn.classList.add('active');window.scrollTo({top:0})}catch(e){alert('Error al abrir: '+e.message)}}
-function scrollToTareas(){show('p-inicio',document.querySelector('nav button'));setTimeout(function(){var el=document.getElementById('tareas');if(el)el.scrollIntoView({behavior:'smooth'})},80)}
-function showAd(blockId){return new Promise(function(resolve){
-   var done=false, rejected=false;
-   function fin(v){if(done)return;done=true;resolve(v)}
-   // Si la promesa queda colgada (pasa con el 2do anuncio seguido), a los 35s contar igual:
-   // un anuncio real ya se vio entero en ese tiempo.
-   setTimeout(function(){ if(!done && !rejected){ fin(true); } }, 35000);
-   try{
-     if(window.Adsgram){
-       var ctrl = window.Adsgram.init({blockId:String(blockId)});
-       try{ if(ctrl && ctrl.onReward) ctrl.onReward(function(){fin(true)}); }catch(e){}
-       ctrl.show().then(function(){fin(true)}).catch(function(e){ rejected=true; if(!done){alert('No se pudo cargar el anuncio real de AdsGram.\nProbá de nuevo en unos minutos.');} fin(false); });
-       return;
-     }
-   }catch(e){}
-   alert('AdsGram no cargó. Abrí la app desde Telegram @WurusMiningBot, no desde el navegador solo.');
-   fin(false); })}
- function closeAdModal(){if(window._adTimer)clearTimeout(window._adTimer);document.getElementById('adModal').style.display='none';if(window._adResolve)window._adResolve(true)}
-setInterval(function(){sec--;if(sec<=0){sec=30;premio=[{t:'USD',a:.01},{t:'GRAM',a:.005},{t:'WURUS',a:.08}][Math.floor(Math.random()*3)];document.getElementById('premioTxt').textContent='Premio listo: +'+premio.a+' '+premio.t+' - VER ANUNCIO';document.getElementById('claimStatus').textContent='🎁 Premio listo: +'+premio.a+' '+premio.t}document.getElementById('timer').textContent='00:'+String(sec).padStart(2,'0');document.getElementById('miniTimer').textContent='00:'+String(sec).padStart(2,'0')},1000)
-async function claim(){if(!premio){alert('Esperá a que el contador llegue a 00:00');return}var ok=await showAd(69077); if(!ok) return;if(premio.t==='USD')b.usd+=premio.a;if(premio.t==='GRAM')b.gram+=premio.a;if(premio.t==='WURUS'){b.wurus+=premio.a;today+=premio.a}upd();document.getElementById('hist').textContent='Último: +'+premio.a+' '+premio.t+' ✓';premio=null;document.getElementById('premioTxt').textContent='Premio acreditado ✓';document.getElementById('claimStatus').textContent='✓ Premio acreditado. Esperando próximo...';/* la pelota es otro premio, no cuenta para la tarea Ver 5 anuncios */}
-async function doCheckin(){ if(!checkinCanClaim()){ alert('Ya hiciste el check-in de hoy.\nPróximo desbloqueo: '+fmtHMS(checkinNextMs())+'\nA las 21:00 hora Argentina.'); updateCheckinTimer(); return; } var curDay = day; if(checkinDone.indexOf(curDay)!==-1){ alert('Día '+curDay+' ya reclamado. Hoy ya hiciste tu check-in.'); return; } var ok=await showAd(69078); if(!ok) return; var r=[{t:'WURUS',a:.1},{t:'USD',a:.02},{t:'GRAM',a:.05},{t:'WURUS',a:.2},{t:'USD',a:.03},{t:'GRAM',a:.1},{t:'WURUS',a:1}][(curDay-1)%7]; if(r.t==='USD')b.usd+=r.a; if(r.t==='GRAM')b.gram+=r.a; if(r.t==='WURUS'){b.wurus+=r.a;today+=r.a;} checkinDone.push(curDay); checkinLast = Date.now(); try{localStorage.setItem('wurus_checkin_last_'+myId, String(checkinLast));}catch(e){} updateCheckinTimer(); var allDone = checkinDone.length>=7; upd(); renderCheckin(); if(allDone){ alert('¡Semana completa! 🎉 Día 7 reclamado +'+r.a+' '+r.t+'\nMañana empieza una semana nueva.'); checkinDone=[]; day=1; saveBal(); renderCheckin(); return; } day = curDay>=7?1:curDay+1; while(day<=7 && checkinDone.indexOf(day)!==-1) day++; if(day>7) day=1; saveBal(); renderCheckin(); alert('Check-in Día '+curDay+' completado ✅ +'+r.a+' '+r.t+'\nYa se sumó a tu saldo.'); }
-
-/* CHECK-IN: 1 por período. El período corta a las 21:00 hora Argentina = 00:00 UTC */
-function checkinPeriodStart(){ var d=new Date(); return Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate()); }
-function checkinCanClaim(){ return checkinLast < checkinPeriodStart(); }
-function checkinNextMs(){ return checkinPeriodStart() + 86400000 - Date.now(); }
-function fmtHMS(ms){ if(ms<0) ms=0; var t=Math.floor(ms/1000); var hh=String(Math.floor(t/3600)).padStart(2,'0'); var mm=String(Math.floor((t%3600)/60)).padStart(2,'0'); var ss=String(t%60).padStart(2,'0'); return hh+':'+mm+':'+ss; }
-function updateCheckinTimer(){ var el=document.getElementById('checkinNext'); var btn=document.getElementById('checkinBtn'); if(!el) return; if(checkinCanClaim()){ el.textContent='✅ Check-in de hoy disponible'; el.style.color='#7CFF8A'; if(btn){btn.disabled=false; btn.style.opacity='1'; btn.textContent='📺 VER ANUNCIO PARA CHECK-IN';} } else { el.textContent='⏳ Próximo check-in en '+fmtHMS(checkinNextMs())+' (se desbloquea a las 21:00 hora Argentina)'; el.style.color='#ffd700'; if(btn){btn.disabled=true; btn.style.opacity='.55'; btn.textContent='🔒 CHECK-IN YA HECHO HOY';} } }
-setInterval(updateCheckinTimer, 1000);
-
-function renderCheckin(){ updateCheckinTimer(); var box=document.getElementById('checkinDays'); if(!box) return; var rw=[{t:'WURUS',a:.1},{t:'USD',a:.02},{t:'GRAM',a:.05},{t:'WURUS',a:.2},{t:'USD',a:.03},{t:'GRAM',a:.1},{t:'WURUS',a:1}]; var html=''; for(var i=1;i<=7;i++){ var done = checkinDone.indexOf(i)!==-1; var cur = (i===day && !done); html += '<div class="cday'+(done?' done':'')+(cur?' cur':'')+'"><b>'+(done?'✅ ':'')+'Día '+i+'</b><small>+'+rw[i-1].a+' '+rw[i-1].t+'</small></div>'; } box.innerHTML=html; var cd=document.getElementById('checkDay'); if(cd) cd.textContent='Día '+day+' / 7'; }
-var miningEnd=0, miningTimer=null;
-function fmtTime(ms){if(ms<=0) return '00h 00m 00s'; var s=Math.floor(ms/1000); var hh=Math.floor(s/3600); var mm=Math.floor((s%3600)/60); var ss=s%60; return String(hh).padStart(2,'0')+'h '+String(mm).padStart(2,'0')+'m '+String(ss).padStart(2,'0')+'s';}
-function startMiningTimer(){
-  if(miningTimer) clearInterval(miningTimer);
-  miningTimer=setInterval(function(){
-    var el=document.getElementById('miningTime'); if(!el) return;
-    var left=miningEnd-Date.now();
-    if(left<=0){
-      clearInterval(miningTimer); miningEnd=0; localStorage.removeItem('wurus_mining_end_'+myId);
-      el.textContent='Minería terminada - Activá de nuevo';
-      var bar=document.getElementById('miningBar'); if(bar) bar.style.width='0%';
-      return;
-    }
-    el.textContent=fmtTime(left)+' - Activa';
-    var bar=document.getElementById('miningBar'); if(bar) bar.style.width=(left/(24*3600*1000)*100)+'%';
-  },1000);
-}
-function restoreMining(){
-  var saved=Number(localStorage.getItem('wurus_mining_end_'+myId)||0);
-  if(saved && saved>Date.now()){ miningEnd=saved; startMiningTimer(); }
-  else if(saved){ localStorage.removeItem('wurus_mining_end_'+myId); var el=document.getElementById('miningTime'); if(el) el.textContent='Minería terminada - Activá de nuevo'; }
-}
-async function activateMining(){
-  if(miningEnd && miningEnd>Date.now()){ alert('Minería ya activa\nQuedan: '+fmtTime(miningEnd-Date.now())); return; }
-  var okAd=await showAd(69079); if(!okAd) return;
-  miningEnd=Date.now()+24*3600*1000;
-  localStorage.setItem('wurus_mining_end_'+myId, String(miningEnd));
-  startMiningTimer();
-  document.getElementById('miningTime').textContent='24h 00m 00s - Activa';
-  b.wurus+=.10; upd();
-  var el=document.getElementById('t-mining'); if(el) el.classList.add('done');
-  alert('Minería 24h ACTIVADA ✓ +0.10 WURUS por tarea\nEl contador ya está corriendo: 24h 00m 00s');
-}
-async function doTaskAds(){ if(taskAdsDone){ alert('Tarea Ver 5 anuncios ya completada ✅\nTu GRAM ya está en el saldo.'); return; } var ok=await showAd(69077); if(!ok) return; taskAdsSeen++; b.gram+=.01; var ac=document.getElementById('adsCount'); if(ac) ac.textContent=taskAdsSeen+'/5'; upd(); if(taskAdsSeen>=5){ taskAdsDone=true; b.gram+=.05; upd(); var ta=document.getElementById('t-ads'); if(ta) ta.classList.add('done'); alert('Tarea Ver 5 anuncios completada ✅\n+0.01 GRAM por este anuncio +0.05 GRAM de bonus\nGRAM total ahora: '+b.gram.toFixed(3)); } else { alert('Anuncio ' + taskAdsSeen + '/5 visto ✅ +0.01 GRAM\nGRAM total ahora: ' + b.gram.toFixed(3) + '\nFaltan ' + (5-taskAdsSeen) + ' anuncios para el bonus +0.05 GRAM'); } }
-
-var taskPending={};
-function openTask(key,url,btn){
-  try{
-    if(window.Telegram&&window.Telegram.WebApp){
-      if(url.indexOf('t.me')!==-1){window.Telegram.WebApp.openTelegramLink(url)}
-      else{window.Telegram.WebApp.openLink(url)}
-    }else{window.open(url,'_blank')}
-  }catch(e){window.open(url,'_blank')}
-  if(!taskPending[key]){
-    taskPending[key]=true;
-    btn.textContent='RECLAMAR +10';
-    btn.onclick=function(){claimTask(key,10,btn)};
-    alert('Se abrió el link.\n\n1. Unite / Seguí la cuenta\n2. Volvé acá y tocá RECLAMAR +10');
-  }
-}
-function claimTask(key,amount,btn){
-  if(localStorage.getItem('wurus_task_'+key+'_'+myId)==='1'){alert('Esta tarea ya fue reclamada');return}
-  localStorage.setItem('wurus_task_'+key+'_'+myId,'1');
-  b.wurus+=amount; today+=amount; upd();
-  var el=document.getElementById('t-'+key); if(el) el.classList.add('done');
-  btn.textContent='✓ LISTO'; btn.disabled=true;
-  alert('Tarea completada +'+amount+' WURUS');
-}
-function getRefLink(){
-return 'https://t.me/WurusMiningBot?start='+myId}
-function syncRefLinks(){var l='t.me/WurusMiningBot?start='+myId;var a=document.getElementById('refLink');if(a)a.textContent=l;var b2=document.getElementById('refLink2');if(b2)b2.textContent=l}
-function copyLink(){var l=getRefLink();var done=function(){alert('Link copiado ✓\n'+l)};try{if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(l).then(done).catch(function(){fallbackCopy(l,done)})}else fallbackCopy(l,done)}catch(e){fallbackCopy(l,done)}}
-function fallbackCopy(text,done){var ta=document.createElement('textarea');ta.value=text;document.body.appendChild(ta);ta.select();try{document.execCommand('copy')}catch(e){}document.body.removeChild(ta);if(done)done()}
-function shareInvite(){var l=getRefLink();var txt='Miná WURUS gratis conmigo en WURUS ONLINE Entrá con mi link y ganamos los dos:';try{if(window.Telegram&&window.Telegram.WebApp){window.Telegram.WebApp.openTelegramLink('https://t.me/share/url?url='+encodeURIComponent(l)+'&text='+encodeURIComponent(txt));return}}catch(e){}window.open('https://t.me/share/url?url='+encodeURIComponent(l)+'&text='+encodeURIComponent(txt),'_blank')}
-function copyLinkWhatsApp(){var l=getRefLink();window.open('https://wa.me/?text='+encodeURIComponent('Miná WURUS gratis conmigo '+l),'_blank')}
-function trade(side){var q=Number(document.getElementById('qty').value||10);document.getElementById('positions').innerHTML+='<p>'+side+' '+q+' WURUS - '+document.getElementById('pair').value+'</p>';alert(side+' ejecutado (demo)')}
-function connectWallet(){alert('CONECTAR WALLET - PRÓXIMAMENTE\nTodavía no está disponible.')}
-function withdrawUSD(){var amt=Number(document.getElementById('usdAmt').value||0);var addr=document.getElementById('usdAddr').value.trim();var net=document.getElementById('usdNet').value;if(!addr){alert('Pegá tu dirección USD primero');return}if(amt<10){alert('Mínimo de retiro USD: $10 USD');return}if(amt>b.usd){alert('No tenés saldo suficiente. Tenés $'+b.usd.toFixed(2)+' USD');return}if(!verified){alert('Primero verificá tu rostro para retirar');openVerify();return}alert('Solicitud de retiro creada\n'+amt+' USD - Red: '+net+'\nDirección: '+addr+'\nSe revisa en 24-48h.')}
-function withdrawGRAM(){var amt=Number(document.getElementById('gramAmt').value||0);var addr=document.getElementById('gramAddr').value.trim();if(!addr){alert('Pegá tu dirección GRAM (Red TON) primero');return}if(amt<15){alert('Mínimo de retiro GRAM: 15 GRAM');return}if(amt>b.gram){alert('No tenés saldo suficiente. Tenés '+b.gram.toFixed(3)+' GRAM');return}if(!verified){alert('Primero verificá tu rostro para retirar');openVerify();return}alert('Solicitud de retiro creada\n'+amt+' GRAM - Red: TON\nDirección: '+addr+'\nSe revisa en 24-48h.')}
-var verifyStream=null,verifyMovements=0,verifyLastFrame=null,verifyChecking=false,verifyTimer=null;
-function openVerify(){document.getElementById('verifyModal').style.display='flex';document.getElementById('verifyMsg').textContent='';document.getElementById('verifyStep').textContent='Paso 1: Permitir cámara';document.getElementById('verifyBar').style.width='0%';document.getElementById('verifyBtn').textContent='📸 EMPEZAR VERIFICACIÓN'}
-function closeVerify(){ try{ if(window._obReturn && !onboardDone()){ var mo=document.getElementById('onboardModal'); if(mo) mo.style.display='flex'; updateOnboard(); } window._obReturn=false; }catch(e){}stopVerifyCamera();document.getElementById('verifyModal').style.display='none'}
-function stopVerifyCamera(){if(verifyStream){verifyStream.getTracks().forEach(function(t){t.stop()});verifyStream=null}verifyChecking=false;if(verifyTimer)clearInterval(verifyTimer);var v=document.getElementById('verifyVideo');if(v)v.style.display='none'}
-function markVerified(){verified=true;var vs=document.getElementById('verifyStatus');if(vs)vs.textContent='✓ VERIFICADO'}
-async function startRealVerify(){if(localStorage.getItem('wurus_verified_'+myId)==='1'){alert('Ya estás verificado con este Telegram');markVerified();closeVerify();return}var btn=document.getElementById('verifyBtn');btn.textContent='⏳ Pidiendo cámara...';document.getElementById('verifyMsg').textContent='Si te pide permiso, tocá PERMITIR.';var stream=null;try{stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'user',width:{ideal:640},height:{ideal:480}},audio:false})}catch(e){document.getElementById('verifyMsg').textContent='Telegram bloqueó la cámara en vivo. Tocá abajo ABRIR CÁMARA DEL CELU.';document.getElementById('verifyPhotoBtn').style.display='block';btn.textContent='REINTENTAR';return}verifyStream=stream;var video=document.getElementById('verifyVideo');video.srcObject=verifyStream;video.muted=true;video.setAttribute('playsinline','');video.style.display='block';try{await video.play()}catch(e){}document.getElementById('verifyStep').textContent='Paso 2: Mové la cabeza IZQUIERDA → DERECHA';document.getElementById('verifyMsg').textContent='Mové la cabeza lento de un lado al otro 2 veces. Una foto fija no pasa.';btn.textContent='🔍 Detectando movimiento...';verifyMovements=0;verifyLastFrame=null;verifyChecking=true;var canvas=document.getElementById('verifyCanvas');var ctx=canvas.getContext('2d');
-/* Si a los 5 seg el video sigue en negro (videoWidth 0), mostrar fallback nativo */
-setTimeout(function(){if(verifyChecking && (!video.videoWidth || video.videoWidth===0)){document.getElementById('verifyMsg').textContent='La cámara quedó en negro en Telegram. Tocá abajo ABRIR CÁMARA DEL CELU.';document.getElementById('verifyPhotoBtn').style.display='block';}},5000);
-verifyTimer=setInterval(function(){if(!verifyChecking)return;try{ctx.drawImage(video,0,0,160,120)}catch(e){return}var data=ctx.getImageData(0,0,160,120).data;var sum=0;for(var i=0;i<data.length;i+=40){sum+=data[i]}if(verifyLastFrame!==null){var diff=Math.abs(sum-verifyLastFrame);if(diff>800){verifyMovements++;document.getElementById('verifyBar').style.width=Math.min(100,verifyMovements*33)+'%';document.getElementById('verifyMsg').textContent='Movimiento detectado '+verifyMovements+'/3 - Seguí moviéndote...'}}verifyLastFrame=sum;if(verifyMovements>=3){finishVerify()}},400);setTimeout(function(){if(verifyChecking){verifyChecking=false;clearInterval(verifyTimer);stopVerifyCamera();document.getElementById('verifyMsg').textContent='No detectamos movimiento. Asegurate que haya luz y mové la cabeza.';document.getElementById('verifyPhotoBtn').style.display='block';btn.textContent='REINTENTAR'}},30000)}
-function finishVerify(){clearInterval(verifyTimer);verifyChecking=false;stopVerifyCamera();localStorage.setItem('wurus_verified_'+myId,'1');markVerified();b.wurus+=.50;upd();var tv=document.getElementById('t-verify');if(tv)tv.classList.add('done');document.getElementById('verifyStep').textContent='✓ VERIFICADO - SOS HUMANO';document.getElementById('verifyMsg').textContent='Prueba de vida superada.';document.getElementById('verifyBar').style.width='100%';setTimeout(function(){closeVerify();alert('Verificado +0.50 WURUS')},900)}
-function verifyWithPhoto(input){if(!input.files||!input.files[0])return;var reader=new FileReader();reader.onload=function(e){var img=new Image();img.onload=function(){/* 1 foto = 1 movimiento: pedimos 2da foto de perfil para probar que sos vos, no una foto fija */if(!window._verifyPhoto1){window._verifyPhoto1=true;document.getElementById('verifyMsg').textContent='Foto 1 lista ✅ Ahora girá la cabeza un poco y sacate OTRA foto.';document.getElementById('verifyBar').style.width='50%';input.value='';document.getElementById('verifyPhotoBtn').textContent='📷 SACAR 2DA FOTO (cabeza girada)';return}window._verifyPhoto1=false;verifyChecking=false;if(verifyTimer)clearInterval(verifyTimer);stopVerifyCamera();finishVerify()};img.src=e.target.result};reader.readAsDataURL(input.files[0])}
-
-try{ if(localStorage.getItem('wurus_verified_'+myId)==='1'){markVerified()} }catch(e){} try{ restoreMining(); }catch(e){} try{ renderCheckin(); }catch(e){} var ac=document.getElementById('adsCount'); if(ac) ac.textContent=taskAdsSeen+'/5'; if(taskAdsDone){var ta=document.getElementById('t-ads'); if(ta) ta.classList.add('done');} ['telegram','twitter','youtube'].forEach(function(k){if(localStorage.getItem('wurus_task_'+k+'_'+myId)==='1'){var e=document.getElementById('t-'+k);if(e)e.classList.add('done')}}); window.show=show;window.claim=claim;window.doCheckin=doCheckin;window.activateMining=activateMining;window.openTask=openTask;window.claimTask=claimTask;window.doTaskAds=doTaskAds;window.openVerify=openVerify;window.closeVerify=closeVerify;window.startRealVerify=startRealVerify;window.verifyWithPhoto=verifyWithPhoto;window.finishVerify=finishVerify;window.connectWallet=connectWallet;window.withdrawUSD=withdrawUSD;window.withdrawGRAM=withdrawGRAM;window.trade=trade;window.copyLink=copyLink;window.copyLinkWhatsApp=copyLinkWhatsApp;window.shareInvite=shareInvite;window.scrollToTareas=scrollToTareas;window.closeAdModal=closeAdModal;syncRefLinks(); try{upd();}catch(e){} try{checkOnboarding();}catch(e){} try{loadRanking();}catch(e){}
-function loadRanking(){try{
-  var tgU = (window.Telegram&&window.Telegram.WebApp&&window.Telegram.WebApp.initDataUnsafe&&window.Telegram.WebApp.initDataUnsafe.user)||{};
-  var uid = tgU.id || myId;
-  var done=false;
-  function showLocal(msg){
-    if(done) return; done=true;
-    var name = tgU.username ? '@'+tgU.username : (tgU.first_name||'Vos');
-    var html = '🥇 '+name+' — '+b.wurus.toFixed(2)+' WURUS<br><small style="color:#ffd700">'+(msg||'Ranking local - Supabase todavía no responde')+'</small>';
-    var el=document.getElementById('rankingTop'); if(el) el.innerHTML=html;
-    var st=document.getElementById('rankingStats'); if(st) st.innerHTML=html;
-    var me=document.getElementById('rankingMe'); if(me) me.innerHTML='Vos — <b>'+b.wurus.toFixed(2)+' WURUS</b>';
-  }
-  setTimeout(function(){ showLocal('Si sigue así, falta subir api/ranking.js a GitHub o falta una variable en Vercel.'); }, 6000);
-  fetch('/api/ranking',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id:uid,username:tgU.username||null,first_name:tgU.first_name||null,wurus:b.wurus})}).catch(function(){}).then(function(){
-  return fetch('/api/ranking?userId='+uid).then(function(r){ return r.json().then(function(d){ if(!r.ok) throw new Error('API '+r.status+': '+(d.error||'Error del servidor')); return d; }) }).then(function(d){
-    if(!d.ok) throw new Error(d.error||'Supabase no responde');
-    done=true;
-    var top=d.top||[];
-    var html = top.length===0 ? 'Todavía no hay mineros en el ranking.<br>¡Sé el primero! ⛏️' : '';
-    var medals=['🥇','🥈','🥉','4.','5.'];
-    top.forEach(function(r,i){var u=r.users||{};var name = u.username ? '@'+u.username : (u.first_name||'Minero');html += (medals[i]||((i+1)+'.'))+' '+name+' — '+Number(r.total_wurus||0).toFixed(2)+' WURUS<br>';});
-    var el=document.getElementById('rankingTop'); if(el) el.innerHTML=html;
-    var st=document.getElementById('rankingStats'); if(st) st.innerHTML = html + (d.me ? '<br><b>Vos: puesto '+d.me.position+' — '+Number(d.me.total).toFixed(2)+' WURUS</b>' : '<br>Vos — '+b.wurus.toFixed(2)+' WURUS');
-    var me=document.getElementById('rankingMe'); if(me && d.me) me.innerHTML='Vos — Puesto <b>#'+d.me.position+'</b> — <b>'+Number(d.me.total).toFixed(2)+' WURUS</b>';
-  })}).catch(function(e){ showLocal('Error: '+e.message); });
-}catch(e){}}
-window.loadRanking=loadRanking;
-</script>
-</body></html>
+window.onerror=function(m){var d=document.getElementById('jsError');
