@@ -1,7 +1,5 @@
 {
   "name": "wurus-miniapp",
   "version": "1.0.0",
-  "private": true,
-  "type": "module",
-  "scripts": { "start": "npx serve . -l 3000" }
+  "private": true
 }
