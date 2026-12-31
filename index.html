@@ -37,7 +37,8 @@ input,select{width:100%;padding:12px;border-radius:12px;border:1px solid rgba(25
 .task{display:flex;justify-content:space-between;align-items:center;background:rgba(255,255,255,.12);border-radius:14px;padding:12px;margin-top:8px}
 .task button{background:#ffd700;border:0;color:#fff;padding:8px 12px;border-radius:20px;font-weight:800}
 .task.done{opacity:.6} .task.done button{background:#666}
-.modal{position:fixed;inset:0;background:rgba(0,0,0,.75);z-index:200;display:none;align-items:flex-end;justify-content:center}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.75);z-index:200;display:none;align-items:flex-end;justify-content:center;pointer-events:none}
+.modal.open,.modal[style*="flex"]{pointer-events:auto}
 .modal .box{background:#241245;border-radius:22px 22px 0 0;width:100%;padding:20px;text-align:center;max-height:92vh;overflow:auto}
 .prof-head{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);border-radius:22px;margin:6px 16px 12px;padding:20px;text-align:center}
 .avatar{width:86px;height:86px;border-radius:50%;border:3px solid #ffd700;margin:0 auto 10px;display:flex;align-items:center;justify-content:center;font-size:38px;font-weight:900;background:#1a0b2e}
@@ -62,7 +63,7 @@ input,select{width:100%;padding:12px;border-radius:12px;border:1px solid rgba(25
 </div>
 
 <div class="bg"></div><div class="orb o1"></div><div class="orb o2"></div>
-<header><div class="logo">◆ WURUS <small>bot • online • <span id='wurusVer'>v16</span></small></div><button class="iconbtn" id="langFlagBtn" onclick="cycleLang()" title="Cambiar idioma" style="font-size:20px">🇪🇸</button><button class="iconbtn" onclick="show('p-perfil')">⋮</button></header>
+<header><div class="logo">◆ WURUS <small>bot • online • <span id='wurusVer'>v17</span></small></div><button class="iconbtn" id="langFlagBtn" onclick="cycleLang()" title="Cambiar idioma" style="font-size:20px">🇪🇸</button><button class="iconbtn" onclick="show('p-perfil')">⋮</button></header>
 <main id="p-inicio">
 <div class="mining"><div style="display:flex;justify-content:space-between"><div><b>⛏️ Minería Activa <span style="color:#ffd700">●</span></b><div style="color:#e9d5ff;font-size:13px">⏱ <span id="miningTime">23h 47m 12s</span></div></div><div style="text-align:right"><b style="color:#ffd700">+0.85 WURUS/h</b></div></div><div class="bar"><i id="miningBar" style="width:0%"></i></div><button class="btn" onclick="activateMining()">⛏️ ACTIVAR MINERÍA 24H</button></div>
 
@@ -107,5 +108,4 @@ input,select{width:100%;padding:12px;border-radius:12px;border:1px solid rgba(25
 <button id="btn-tareas" onclick="scrollToTareas()">📋 Tareas</button>
 <div class="float-reward" onclick="show('p-recompensas')">🎁 <span id="miniTimer">00:30</span> • Recompensa</div>
 <nav><button class="active" onclick="show('p-inicio',this)">🏠<b>Inicio</b></button><button onclick="show('p-invitar',this)">👥<b>Invitar</b></button><button onclick="show('p-ranking',this)">🏆<b>Ranking</b></button><button onclick="show('p-recompensas',this)">🎁<b>Recompensas</b></button><button onclick="show('p-perfil',this)">👤<b>Perfil</b></button></nav>
-<script>
-window.onerror=function(m){var d=document.getElementById('jsError');
+<s
