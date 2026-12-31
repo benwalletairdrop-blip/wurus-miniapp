@@ -1,4 +1,4 @@
-/* v22 - Idiomas de WURUS. Bloque separado del script principal. */
+/* v21 - Idiomas de WURUS. Bloque separado del script principal. */
 var curLang = 'es';
 var LANGS = {
  es:{nav_home:'Inicio',nav_mine:'Minar',nav_invite:'Invitar',nav_rank:'Ranking',nav_profile:'Perfil',balance:'Tu Balance',mine_title:'⛏️ Minería 24h',mine_btn:'⛏️ ACTIVAR MINERÍA 24H',checkin:'✓ Check-in diario',checkin_btn:'📺 VER ANUNCIO PARA CHECK-IN',checkin_done:'🔒 CHECK-IN YA HECHO HOY',tasks:'📋 Misiones / Tareas',verify:'🛡️ Verificar rostro',ads:'📺 Ver 5 anuncios',invite:'👥 Invitar 1 amigo',mining_task:'⛏️ Activar minería',rewards:'🎁 Recompensas',profile:'⚙️ Ajustes',lang:'🌍 Idioma'},
