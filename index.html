@@ -1,26 +1,5 @@
 <!DOCTYPE html>
-<html lang="es"><head><style>
-@font-face {
-  font-family: "Optimistic";
-  font-style: normal;
-  font-weight: 400 600;
-  font-display: swap;
-  src: url("/fonts/OptimisticAI_VF_Optimized.woff2") format("woff2");
-}
-@font-face {
-  font-family: "Optimistic Mono";
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-  src: url("/fonts/OptimisticMono_W_TextRegular.woff2") format("woff2");
-}
-:where(html) {
-  font-family: "Optimistic", system-ui, sans-serif;
-}
-:where(code, pre, kbd, samp) {
-  font-family: "Optimistic Mono", ui-monospace, monospace;
-}
-</style><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
 <title>WURUS ONLINE</title><script src="https://telegram.org/js/telegram-web-app.js"></script><script async src="https://sad.adsgram.ai/js/sad.min.js"></script>
 <style>
 *{box-sizing:border-box} body{margin:0;font-family:-apple-system,BlinkMacSystemFont,sans-serif;color:#fff;padding-bottom:210px;overflow-x:hidden;background:#1a0b2e}
@@ -101,7 +80,7 @@ input,select{width:100%;padding:12px;border-radius:12px;border:1px solid rgba(25
 </div>
 
 <div class="bg"></div><div class="orb o1"></div><div class="orb o2"></div>
-<header><div class="logo">◆ WURUS <small>bot • online • <span id='wurusVer'>v27</span></small></div><button class="iconbtn" id="langFlagBtn" onclick="cycleLang()" title="Cambiar idioma" style="font-size:20px">🇪🇸</button><button class="iconbtn" onclick="show('p-perfil')">⋮</button></header>
+<header><div class="logo">◆ WURUS <small>bot • online • <span id='wurusVer'>v26</span></small></div><button class="iconbtn" id="langFlagBtn" onclick="cycleLang()" title="Cambiar idioma" style="font-size:20px">🇪🇸</button><button class="iconbtn" onclick="show('p-perfil')">⋮</button></header>
 <main id="p-inicio">
 <div class="mining"><div style="display:flex;justify-content:space-between"><div><b>⛏️ Minería Activa <span style="color:#ffd700">●</span></b><div style="color:#e9d5ff;font-size:13px">⏱ <span id="miningTime">23h 47m 12s</span></div></div><div style="text-align:right"><b style="color:#ffd700">+0.85 WURUS/h</b></div></div><div class="bar"><i id="miningBar" style="width:0%"></i></div><button class="btn" onclick="activateMining()">⛏️ ACTIVAR MINERÍA 24H</button></div>
 
@@ -141,4 +120,4 @@ input,select{width:100%;padding:12px;border-radius:12px;border:1px solid rgba(25
 <main id="p-recompensas" class="hidden"><div class="card"><h3>🎁 Recompensas por estar en la app</h3><p>Quedate en la app y ganá cada 30 segundos.<br><b>Para reclamar tenés que ver un anuncio completo.</b></p><p id="claimStatus" style="color:#ffd700">⏳ Esperando premio... 00:30</p></div><div class="bubble"><div style="font-size:28px">◆ W</div><small>PERMANECE EN LA APP Y GANA<br>USD • GRAM • WURUS</small><h1 id="timer">00:30</h1><small id="premioTxt">Esperando premio...</small></div><button class="btn" onclick="claim()" style="margin:12px 16px;width:calc(100% - 32px)">📺 VER ANUNCIO Y RECLAMAR PREMIO</button><div class="card"><h3>Historial</h3><p id="hist">Sin premios todavía</p></div><div style="height:90px"></div></main>
 <main id="p-stats" class="hidden"><div class="card"><h3>📊 Estadísticas</h3><p>Ganado hoy: <b id="today">0.00 WURUS</b><br>Referidos: 0 / 100<br>Check-in: Día 1 / 7<br>Minería: 2 WURUS cada 24h</p></div><div class="card"><h3>🏆 Ranking</h3><p id="rankingStats">Cargando ranking real...</p></div><div style="height:90px"></div></main>
 <main id="p-trading" class="hidden"><div class="card"><h3>TRADING WURUS - Solo con $WURUS</h3><p>USD y GRAM NO se usan para trading</p><select id="pair"><option>WURUS/BTC</option><option>WURUS/ETH</option><option>WURUS/GRAM</option><option>WURUS/SOL</option></select><input id="qty" type="number" value="10"><button class="btn" onclick="trade('BUY')">COMPRAR</button><button class="btn btn-gray" onclick="trade('SELL')">VENDER</button><div id="positions"></div></div><div style="height:90px"></div></main>
-<main id="p-perfil" class="hidden"><div class="prof-head"><div class="avatar">W</div><div style="font-size:22px;font-weight:900" id="profileName">Walter</div><div style="color:#e9d5ff;font-size:13px">ID: <span id="profileId">9271113569</span> • @WurusMiningBot</div><div class="chip-verified" id="verifyStatus">○ SIN VERIFICAR - Tocá para verificar</div><p style="color:#e9d5ff;font-size:13px">Verificá tu rostro y desbloqueá el bono de $5 USD</p><button class="btn btn-gold" onclick="openVerify()">🛡️ VERIFICAR AHORA - FÁCIL</button></div><div class="prof-stats"><div><small>💵 USD</small><b id="usdP">0.00</b></div><div><small>◆ GRAM</small><b id="gramP">0.000</b></div><div><small>◆ WURUS</small><b id="wurusP">0.00</b></div></div><div class="card"><b>👥 Tus Referidos 0 / 100</b><p><code id="refLink" style="word-break:break-all;color:#fff">t.me/WurusMiningBot?start=9271113569</code></p><button class="btn" onclick="copyLink()">COPIAR LINK DE REFERIDO</button><p>+5% de minería por cada amigo activo • Tope 100</p></div><div class="list-item" onclick="openVerify()"><div>🛡️ Verificación facial <small>Anti-bots • 1 cue
+<main id="p-perfil" class="hidden"><div class="prof-head"><div class="avatar">W</div><div style="font-size:22px;font-weight:900" id="profileName">Walter</div><div style="color:#e9d5ff;font-size:13px">ID: <span id="profileId">9271113569</span> • @WurusMiningBot</div><div class="chip-verified" id="verifyStatus">○ SIN VERIFICAR - Tocá para verificar</div><p style="color:#e9d5ff;font-size:13px">Verificá tu rostro y desbloqueá el bono de $5 USD</p><button class="btn btn-gold" onclick="openVerify()">🛡️ VERIFICAR AHORA - FÁCIL</button></div><div class="prof-stats"><div><small>💵 USD</small><b id="usdP">0.00</b></div><div><small>◆ GRAM</small><b id="gramP">0.000</b></div><div><small>◆ WURUS</small><b id="wurusP">0.00</b></div></div><div class="card"><b>👥 Tus Referidos 0 / 100</b><p><code id="refLink" style="word-break:break-all;color:#fff">t.me/WurusMiningBot?start=9271113569</code></p><button class="btn" onclick="copyLink()">COPIAR LINK DE REFERIDO</button><p>+5% de minería por cada amigo activo • Tope 100</p></div><div class="list-item" onclick="openVerify()"><div>🛡️ Verificación facial <small>Anti-bots • 1 cuenta por persona</small></div><span>›</span></div><div class="list-item" onclick="connectWallet()"><div>👛 Wallet <small>TON Wallet • Recibir WURUS • PRÓXIMAMENTE</small></div><span>›</span></div><div class="list-item"><div>🔐 Seguridad <small>PIN • Sesión</small></div><span>›</span></div><div class="list-item"><div>💬 Soporte <small>Telegram • FAQ</small></div><span>›</span></div><div class="card" style="border:1px solid #ff4444"><b style="color:#ff7777">🔄 Reiniciar todo a 0</b><p style="color:#e9d5ff;font-size:13px">Borra saldo, tareas, 
