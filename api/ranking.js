@@ -15,7 +15,18 @@ export default async function handler(req, res){
   }
   try{
     if(req.method==='POST'){
-      const { id, username, first_name, wurus } = req.body || {};
+      const { id, username, first_name, wurus, reset } = req.body || {};
+      if(reset){
+        const nid = Number(id);
+        if(!nid) return res.status(400).json({ ok:false, error:'Falta id' });
+        let ex=[]; try{ ex = await sb('ranking?user_id=eq.'+nid+'&select=total_wurus'); }catch(e){ ex=[]; }
+        if(!ex || ex.length===0){
+          await sb('ranking', { method:'POST', headers:{...H,'Prefer':'resolution=merge-duplicates'}, body: JSON.stringify({ user_id:nid, username: username||null, first_name: first_name||null, total_wurus: 0 }) });
+        } else {
+          await sb('ranking?user_id=eq.'+nid, { method:'PATCH', headers:H, body: JSON.stringify({ total_wurus: 0, updated_at: new Date().toISOString() }) });
+        }
+        return res.status(200).json({ ok:true, reset:true });
+      }
       if(!id) return res.status(400).json({ ok:false, error:'Falta id' });
       const nid = Number(id), w = Number(wurus||0);
       let existing = [];
